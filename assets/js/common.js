@@ -5,6 +5,7 @@ const NAV = [
   ["workforce.html", "Workforce & Hiring"],
   ["supply-chain.html", "Supply Chain"],
   ["global.html", "Global Presence"],
+  ["graduates.html", "Careers & Twins"],
   ["sources.html", "Sources"],
 ];
 
