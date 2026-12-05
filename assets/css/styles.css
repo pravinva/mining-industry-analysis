@@ -387,3 +387,12 @@ ul.cross li::before { content: "✕"; background: #b91c1c; }
 @media (max-width: 800px) { .level-row { grid-template-columns: 1fr; } .level-row .arrow-col { transform: rotate(90deg); height: 40px; } }
 
 @media (max-width: 1000px) { .g4 .hide-md { display: none; } }
+
+/* METS supplier cards */
+.mets-card { display: flex; flex-direction: column; }
+.mets-head { display: flex; align-items: center; gap: 10px; }
+.mets-head h3 { margin: 0; }
+.mets-ic { font-size: 1.5rem; }
+.mets-foot { font-size: 0.86rem; margin: 6px 0 8px; }
+.mets-firms { margin: 0; padding-left: 18px; font-size: 0.84rem; }
+.mets-firms li { margin: 3px 0; }

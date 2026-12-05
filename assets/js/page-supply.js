@@ -9,15 +9,27 @@ const VALUE_CHAINS = {
   LNG: [["Offshore gas fields", "AU"], ["Pipelines", "AU"], ["Liquefaction", "AU"], ["LNG carriers", "OFF"], ["Regasification", "OFF"], ["Power & industry", "OFF", "Japan, China, Korea, Taiwan"]],
 };
 
-const SUPPLIERS = [
-  ["🚜", "OEMs & dealers", "Caterpillar (WesTrac, Hastings Deering), Komatsu, Liebherr, Hitachi, Sandvik, Epiroc"],
-  ["🏗️", "Mining contractors", "Thiess, Macmahon, Perenti (Barminco), NRW, MACA, Byrnecut, BGC Contracting"],
-  ["💥", "Explosives", "Orica, Dyno Nobel, Enaex/Downer, AECI"],
-  ["⛽", "Fuel & energy", "Ampol, BP, Viva Energy; gas (APA, Woodside); renewables PPAs"],
-  ["🛞", "Tyres & consumables", "Bridgestone, Michelin; grinding media (Moly-Cop); conveyor belts (Fenner)"],
-  ["🧪", "Reagents", "Cyanide (Australian Gold Reagents), sulphuric acid, lime, flotation reagents"],
-  ["🏕️", "Camps & FIFO", "Civeo, Sodexo, ESS/Compass; Qantas, Virgin, Alliance and Nexus charters"],
-  ["💻", "Technology & engineering", "Hexagon, ABB, Siemens, Emerson, Wabtec; EPCM: Worley, Fluor, GHD, Lycopodium"],
+const VALUE_SHARE = {
+  // [share of final-product value %, share of that stage's value captured in Australia %]. Indicative only.
+  "Iron ore": [[10, 85], [4, 90], [8, 95], [25, 0], [35, 0], [18, 0]],
+  "Met coal": [[12, 85], [4, 90], [10, 95], [15, 0], [40, 0], [19, 0]],
+  Lithium: [[8, 85], [7, 85], [15, 20], [20, 0], [30, 0], [20, 0]],
+  Copper: [[15, 85], [5, 90], [10, 50], [10, 50], [20, 0], [40, 0]],
+  Gold: [[40, 95], [5, 95], [5, 95], [10, 40], [25, 20], [15, 0]],
+  "Bauxite → Aluminium": [[5, 90], [15, 90], [20, 60], [25, 0], [35, 0]],
+  "Rare earths": [[5, 90], [5, 90], [10, 90], [20, 10], [15, 0], [45, 0]],
+  LNG: [[15, 90], [5, 90], [20, 90], [10, 10], [5, 5], [45, 0]],
+};
+
+const METS = [
+  { ic: "🚜", t: "OEMs & dealers", share: [15, 25], foot: "Dealer and service networks in every major region, with large workshops in the Pilbara, Bowen Basin and Hunter Valley.", firms: [["Caterpillar (WesTrac, Hastings Deering)", "US"], ["Komatsu", "Japan"], ["Liebherr", "Switzerland"], ["Hitachi", "Japan"], ["Sandvik", "Sweden"], ["Epiroc", "Sweden"]] },
+  { ic: "🏗️", t: "Mining contractors", share: [20, 35], foot: "Contract mining is common in iron ore and coal. Many large contractors are headquartered in Perth or Brisbane.", firms: [["Thiess", "Australia"], ["Macmahon", "Australia"], ["Perenti (Barminco underground)", "Australia"], ["NRW Holdings", "Australia"], ["MACA", "Australia"], ["Byrnecut", "Australia"], ["BGC Contracting", "Australia"]] },
+  { ic: "💥", t: "Explosives", share: [5, 10], foot: "Bulk emulsion plants sit near most large open-cut mines, often on site under long-term supply contracts.", firms: [["Orica", "Australia"], ["Dyno Nobel", "Australia"], ["Enaex", "Chile"], ["AECI", "South Africa"]] },
+  { ic: "⛽", t: "Fuel & energy", share: [10, 20], foot: "Diesel is the largest energy cost for open-cut sites. Bulk fuel depots feed mines by road and rail, and renewable PPAs are growing.", firms: [["Ampol", "Australia"], ["Viva Energy", "Australia"], ["BP", "UK"], ["APA Group (gas pipelines)", "Australia"], ["Woodside (gas supply)", "Australia"]] },
+  { ic: "🛞", t: "Tyres & consumables", share: [5, 10], foot: "Haul-truck tyres are a major cost. Grinding media and conveyor belting are supplied locally by Australian manufacturers.", firms: [["Bridgestone", "Japan"], ["Michelin", "France"], ["Fenner Dunlop (conveyor belting)", "Australia"], ["Moly-Cop (grinding media)", "Australia"]] },
+  { ic: "🧪", t: "Reagents", share: [2, 5], foot: "Processing plants only, so this is nil for pure ore shipping. Cyanide, sulphuric acid and lime are bulk-supplied on contract.", firms: [["Orica", "Australia"], ["Australian Gold Reagents (cyanide)", "Australia"]] },
+  { ic: "🏕️", t: "Camps & FIFO", share: [5, 10], foot: "Accommodation villages, catering and charter flights for fly-in, fly-out crews between Perth, Brisbane and mine sites.", firms: [["Civeo", "Canada"], ["Sodexo", "France"], ["Compass Group", "UK"], ["Qantas", "Australia"], ["Virgin Australia", "Australia"], ["Nexus Airlines", "Australia"]] },
+  { ic: "💻", t: "Technology & engineering", share: [3, 5], foot: "Automation, control systems and sensors on site. Engineering, procurement and construction (EPCM) firms run major projects.", firms: [["Hexagon", "Sweden"], ["ABB", "Switzerland"], ["Siemens", "Germany"], ["Emerson", "US"], ["Wabtec", "US"], ["Worley", "Australia"], ["GHD", "Australia"], ["Fluor", "US"]] },
 ];
 
 const RISKS = [
@@ -63,8 +75,20 @@ document.addEventListener("DOMContentLoaded", () => {
     $$("#vcTabs .tab").forEach((t) => t.classList.toggle("active", t.dataset.n === n));
     const steps = VALUE_CHAINS[n];
     const au = steps.filter((s) => s[1] === "AU").length;
+    const shares = VALUE_SHARE[n];
+    const captured = steps.reduce((sum, _, i) => sum + (shares[i][0] * shares[i][1]) / 100, 0);
+    const colourFor = (au) => (au >= 70 ? "#22c55e" : au > 0 ? "#f5b700" : "#64748b");
+    const bars = steps.map(([t], i) => {
+      const [v, au] = shares[i];
+      const label = v >= 8 ? `${t.split(" (")[0]} ${v}%` : `${v}%`;
+      return `<div title="${t}: ${v}% of final value, ${au}% captured in Australia" style="width:${v}%;background:${colourFor(au)};color:${au > 0 && au < 70 ? "#1b2a20" : "#fff"}">${label}</div>`;
+    }).join("");
     $("#vcBody").innerHTML = `<div class="flow">${steps.map(([t, w, d], i) => `${i ? '<div class="arrow"></div>' : ""}<div class="step" style="border-color:${tag[w][0]}"><div class="badge" style="color:${tag[w][0]};border-color:${tag[w][0]}">${tag[w][1]}</div><div class="t" style="margin-top:8px">${t}</div><div class="d">${d || ""}</div></div>`).join("")}</div>
-      <div class="pill-row" style="margin-top:6px">${Object.values(tag).map(([c, l]) => `<span class="chip" style="cursor:default"><span class="dot" style="background:${c}"></span>${l}</span>`).join("")}<span class="muted" style="margin-left:auto">${au} of ${steps.length} stages fully onshore</span></div>`;
+      <div class="pill-row" style="margin-top:6px">${Object.values(tag).map(([c, l]) => `<span class="chip" style="cursor:default"><span class="dot" style="background:${c}"></span>${l}</span>`).join("")}<span class="muted" style="margin-left:auto">${au} of ${steps.length} stages fully onshore</span></div>
+      <div class="meter-label" style="margin-top:16px">Share of final-product value by stage (colour = share captured in Australia)</div>
+      <div class="stack" style="height:40px;margin-top:6px">${bars}</div>
+      <p style="margin:10px 0 0"><b>≈ ${captured.toFixed(0)}%</b> <span class="muted">of final-product value is captured in Australia (indicative)</span></p>
+      <div class="note">Illustrative split, not a sourced dataset. Shares move with ore grade, price, currency and ownership. Verify with company reports or ABARES data before quoting.</div>`;
   };
   $$("#vcTabs .tab").forEach((t) => t.addEventListener("click", () => showVc(t.dataset.n)));
   showVc(names[0]);
@@ -99,7 +123,18 @@ document.addEventListener("DOMContentLoaded", () => {
   $("#dest").innerHTML = Object.entries(DESTINATIONS).map(([c, rows]) => `<div style="margin:10px 0"><div style="font-weight:600;margin-bottom:6px">${c}</div>
     <div class="stack">${rows.map(([n, p, col]) => `<div style="width:${p}%;background:${col};color:${["#be123c", "#ca8a04"].includes(col) ? "#1b2a20" : "#fff"}" title="${n} ${p}%">${p >= 6 ? `${n} ${p}%` : ""}</div>`).join("")}</div></div>`).join("");
 
-  $("#suppliers").innerHTML = SUPPLIERS.map(([ic, t, d]) => `<div class="card"><div style="font-size:1.5rem">${ic}</div><h3>${t}</h3><p class="muted" style="margin:0;font-size:.88rem">${d}</p></div>`).join("");
+  const maxShare = 35;
+  $("#suppliers").innerHTML = METS.map((m) => {
+    const mid = (m.share[0] + m.share[1]) / 2;
+    return `<div class="card pop mets-card">
+      <div class="mets-head"><span class="mets-ic">${m.ic}</span><h3>${m.t}</h3></div>
+      <div class="meter-label">Indicative share of site opex: ${m.share[0]}–${m.share[1]}%</div>
+      <div class="meter"><div style="width:${((mid / maxShare) * 100).toFixed(1)}%"></div></div>
+      <p class="muted mets-foot">${m.foot}</p>
+      <ul class="mets-firms">${m.firms.map(([n, o]) => `<li><b>${n}</b> <span class="muted">· ${o}</span></li>`).join("")}</ul>
+    </div>`;
+  }).join("");
+  $("#metsNote").textContent = "Shares are indicative planning ranges, not a sourced dataset. They vary with commodity, mine type and contract model. Check company reports or ABS data before quoting.";
 
   const sev = { High: "closed", Medium: "cm" };
   $("#risks").innerHTML = `<tr><th>Risk</th><th>What happens</th><th>Severity</th><th>Mitigations</th></tr>` + RISKS.map(([r, d, s, m]) => `<tr><td><b>${r}</b></td><td>${d}</td><td><span class="badge ${sev[s]}">${s}</span></td><td class="muted">${m}</td></tr>`).join("");
