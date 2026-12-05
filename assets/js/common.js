@@ -70,11 +70,11 @@ function makeMap(elId, opts = {}) {
     minZoom: opts.minZoom ?? 2,
   });
   const esri = "https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/";
-  L.tileLayer(esri + "World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}", {
+  L.tileLayer(esri + "World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}", {
     attribution: "Tiles &copy; Esri &mdash; Esri, HERE, Garmin, &copy; OpenStreetMap contributors",
     maxZoom: 16,
   }).addTo(map);
-  L.tileLayer(esri + "World_Dark_Gray_Reference/MapServer/tile/{z}/{y}/{x}", { maxZoom: 16, opacity: 0.8 }).addTo(map);
+  L.tileLayer(esri + "World_Light_Gray_Reference/MapServer/tile/{z}/{y}/{x}", { maxZoom: 16, opacity: 0.8 }).addTo(map);
   if (opts.center) map.setView(opts.center, opts.zoom ?? 4);
   return map;
 }
@@ -86,7 +86,7 @@ function mineMarker(m, radius = 7) {
   const closed = /closed|suspend|care/i.test(m.status);
   return L.circleMarker([m.lat, m.lng], {
     radius,
-    color: closed ? "#6b7280" : "#0b1020",
+    color: closed ? "#6b7280" : "#1b2a20",
     weight: closed ? 2 : 1.5,
     fillColor: color,
     fillOpacity: closed ? 0.35 : 0.92,
@@ -107,8 +107,8 @@ function minePopup(m) {
 
 function chartDefaults() {
   if (!window.Chart) return;
-  Chart.defaults.color = "#9aa3c4";
-  Chart.defaults.borderColor = "#263257";
+  Chart.defaults.color = "#5b6b60";
+  Chart.defaults.borderColor = "#dde6dc";
   Chart.defaults.font.family = getComputedStyle(document.body).fontFamily;
   Chart.defaults.plugins.legend.labels.boxWidth = 12;
 }

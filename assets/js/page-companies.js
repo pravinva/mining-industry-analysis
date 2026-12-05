@@ -94,7 +94,7 @@ document.addEventListener("DOMContentLoaded", () => {
     c.global.forEach((g) => {
       pts.push([g.lat, g.lng]);
       L.polyline([au, [g.lat, g.lng]], { color: c.color, weight: 1.2, opacity: 0.5, dashArray: "4 4" }).addTo(worldMap);
-      L.circleMarker([g.lat, g.lng], { radius: 7, color: "#0b1020", weight: 1.5, fillColor: COMMODITIES[g.c]?.color || "#fff", fillOpacity: 0.95 })
+      L.circleMarker([g.lat, g.lng], { radius: 7, color: "#1b2a20", weight: 1.5, fillColor: COMMODITIES[g.c]?.color || "#fff", fillOpacity: 0.95 })
         .bindPopup(`<b>${g.site}</b><br>${g.country}<br>${COMMODITIES[g.c]?.label || ""}`).addTo(worldMap);
     });
     worldMap.fitBounds(L.latLngBounds(pts).pad(0.2));

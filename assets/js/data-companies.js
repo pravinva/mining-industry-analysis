@@ -72,7 +72,7 @@ const COMPANIES = [
     ],
   },
   {
-    id: "fmg", name: "Fortescue", full: "Fortescue Ltd", color: "#38bdf8", size: "Major",
+    id: "fmg", name: "Fortescue", full: "Fortescue Ltd", color: "#0284c7", size: "Major",
     hq: "Perth, WA", listing: "ASX", founded: 2003,
     commodities: ["iron"],
     revenue: "~US$15.5B (FY25)", workforce: 16000, workforceNote: "~16k direct employees; one of WA's largest private employers",
@@ -104,7 +104,7 @@ const COMPANIES = [
     ],
   },
   {
-    id: "hancock", name: "Hancock Prospecting", full: "Hancock Prospecting Pty Ltd (Roy Hill)", color: "#facc15", size: "Major (private)",
+    id: "hancock", name: "Hancock Prospecting", full: "Hancock Prospecting Pty Ltd (Roy Hill)", color: "#b45309", size: "Major (private)",
     hq: "Perth, WA", listing: "Private", founded: 1955,
     commodities: ["iron", "lithium", "rare"],
     revenue: "Private (Roy Hill ~60–64 Mtpa)", workforce: 5000, workforceNote: "Estimate for Roy Hill & Atlas Iron operations",
@@ -126,7 +126,7 @@ const COMPANIES = [
     ],
   },
   {
-    id: "glencore", name: "Glencore", full: "Glencore plc", color: "#60a5fa", size: "Major",
+    id: "glencore", name: "Glencore", full: "Glencore plc", color: "#2563eb", size: "Major",
     hq: "Baar, Switzerland", listing: "LSE · JSE", founded: 1974,
     commodities: ["coal", "copper", "zinc", "nickel"],
     revenue: "~US$230B (2024, incl. marketing)", workforce: 150000, workforceNote: "~150k employees & contractors globally",
@@ -153,7 +153,7 @@ const COMPANIES = [
     ],
   },
   {
-    id: "s32", name: "South32", full: "South32 Limited", color: "#2dd4bf", size: "Mid-major",
+    id: "s32", name: "South32", full: "South32 Limited", color: "#0d9488", size: "Mid-major",
     hq: "Perth, WA", listing: "ASX · LSE · JSE", founded: 2015,
     commodities: ["bauxite", "manganese", "zinc"],
     revenue: "~US$5.5B (FY25)", workforce: 9000, workforceNote: "~9k employees (plus contractors)",
@@ -178,7 +178,7 @@ const COMPANIES = [
     ],
   },
   {
-    id: "newmont", name: "Newmont", full: "Newmont Corporation", color: "#fde047", size: "Major",
+    id: "newmont", name: "Newmont", full: "Newmont Corporation", color: "#a16207", size: "Major",
     hq: "Denver, USA", listing: "NYSE · ASX · TSX", founded: 1921,
     commodities: ["gold", "copper"],
     revenue: "~US$18.7B (2024)", workforce: 50000, workforceNote: "~22k employees + ~28k contractors globally",
@@ -206,7 +206,7 @@ const COMPANIES = [
     ],
   },
   {
-    id: "nst", name: "Northern Star", full: "Northern Star Resources Ltd", color: "#fbbf24", size: "Mid-major",
+    id: "nst", name: "Northern Star", full: "Northern Star Resources Ltd", color: "#d97706", size: "Mid-major",
     hq: "Perth, WA", listing: "ASX", founded: 2000,
     commodities: ["gold"],
     revenue: "~A$6B (FY25)", workforce: 7000, workforceNote: "~7k employees & contractors (est.)",
@@ -224,7 +224,7 @@ const COMPANIES = [
     global: [{ site: "Pogo", country: "USA (Alaska)", lat: 64.45, lng: -144.93, c: "gold" }],
   },
   {
-    id: "evn", name: "Evolution Mining", full: "Evolution Mining Ltd", color: "#fb923c", size: "Mid-tier",
+    id: "evn", name: "Evolution Mining", full: "Evolution Mining Ltd", color: "#ea580c", size: "Mid-tier",
     hq: "Sydney, NSW", listing: "ASX", founded: 2011,
     commodities: ["gold", "copper"],
     revenue: "~A$4.3B (FY25)", workforce: 6000, workforceNote: "~6k employees & contractors (est.)",
@@ -242,7 +242,7 @@ const COMPANIES = [
     global: [{ site: "Red Lake", country: "Canada", lat: 51.02, lng: -93.83, c: "gold" }],
   },
   {
-    id: "minres", name: "Mineral Resources", full: "Mineral Resources Limited (MinRes)", color: "#c084fc", size: "Mid-tier",
+    id: "minres", name: "Mineral Resources", full: "Mineral Resources Limited (MinRes)", color: "#9333ea", size: "Mid-tier",
     hq: "Perth, WA", listing: "ASX", founded: 2006,
     commodities: ["iron", "lithium"],
     revenue: "~A$4.5B (FY25)", workforce: 8000, workforceNote: "~8k employees (mining services heavy)",
@@ -260,7 +260,7 @@ const COMPANIES = [
     global: [{ site: "Lithium offtake", country: "China", lat: 30.6, lng: 114.3, c: "lithium" }],
   },
   {
-    id: "pls", name: "PLS (Pilbara Minerals)", full: "PLS Group Limited", color: "#a855f7", size: "Mid-tier",
+    id: "pls", name: "PLS (Pilbara Minerals)", full: "PLS Group Limited", color: "#7e22ce", size: "Mid-tier",
     hq: "Perth, WA", listing: "ASX", founded: 2005,
     commodities: ["lithium"],
     revenue: "~A$0.8B (FY25)", workforce: 1300, workforceNote: "~1.3k employees (plus contractors)",
@@ -281,7 +281,7 @@ const COMPANIES = [
     ],
   },
   {
-    id: "talison", name: "Talison Lithium", full: "Talison Lithium (Tianqi/IGO & Albemarle)", color: "#d8b4fe", size: "Mid-tier (JV)",
+    id: "talison", name: "Talison Lithium", full: "Talison Lithium (Tianqi/IGO & Albemarle)", color: "#a21caf", size: "Mid-tier (JV)",
     hq: "Perth, WA", listing: "Unlisted JV", founded: 2007,
     commodities: ["lithium"],
     revenue: "JV (Greenbushes)", workforce: 1200, workforceNote: "Greenbushes workforce (est.)",
@@ -299,7 +299,7 @@ const COMPANIES = [
     global: [{ site: "Tianqi (owner)", country: "China", lat: 30.66, lng: 104.07, c: "lithium" }, { site: "Albemarle (owner)", country: "USA", lat: 35.23, lng: -80.84, c: "lithium" }],
   },
   {
-    id: "lynas", name: "Lynas Rare Earths", full: "Lynas Rare Earths Ltd", color: "#14b8a6", size: "Mid-tier",
+    id: "lynas", name: "Lynas Rare Earths", full: "Lynas Rare Earths Ltd", color: "#0f766e", size: "Mid-tier",
     hq: "Perth, WA", listing: "ASX", founded: 1983,
     commodities: ["rare"],
     revenue: "~A$0.56B (FY25)", workforce: 1300, workforceNote: "~1.3k employees (Australia + Malaysia)",
@@ -320,7 +320,7 @@ const COMPANIES = [
     ],
   },
   {
-    id: "alcoa", name: "Alcoa", full: "Alcoa Corporation", color: "#f472b6", size: "Major",
+    id: "alcoa", name: "Alcoa", full: "Alcoa Corporation", color: "#db2777", size: "Major",
     hq: "Pittsburgh, USA", listing: "NYSE · ASX", founded: 1888,
     commodities: ["bauxite"],
     revenue: "~US$11.9B (2024)", workforce: 13900, workforceNote: "~14k employees globally (~4k+ in Australia)",
@@ -346,7 +346,7 @@ const COMPANIES = [
     ],
   },
   {
-    id: "whc", name: "Whitehaven Coal", full: "Whitehaven Coal Ltd", color: "#cbd5e1", size: "Mid-tier",
+    id: "whc", name: "Whitehaven Coal", full: "Whitehaven Coal Ltd", color: "#475569", size: "Mid-tier",
     hq: "Sydney, NSW", listing: "ASX", founded: 1999,
     commodities: ["coal"],
     revenue: "~A$5.8B (FY25)", workforce: 5500, workforceNote: "~5.5k after acquiring Daunia & Blackwater (est.)",
@@ -364,7 +364,7 @@ const COMPANIES = [
     global: [{ site: "Marketing", country: "Japan", lat: 35.68, lng: 139.76, c: "coal" }],
   },
   {
-    id: "goldfields", name: "Gold Fields", full: "Gold Fields Limited", color: "#eab308", size: "Major",
+    id: "goldfields", name: "Gold Fields", full: "Gold Fields Limited", color: "#ca8a04", size: "Major",
     hq: "Johannesburg, South Africa", listing: "JSE · NYSE", founded: 1887,
     commodities: ["gold"],
     revenue: "~US$5.2B (2024)", workforce: 6000, workforceNote: "~6k employees globally (plus large contractor base)",
@@ -388,7 +388,7 @@ const COMPANIES = [
     ],
   },
   {
-    id: "yancoal", name: "Yancoal", full: "Yancoal Australia Ltd", color: "#9ca3af", size: "Mid-tier",
+    id: "yancoal", name: "Yancoal", full: "Yancoal Australia Ltd", color: "#4b5563", size: "Mid-tier",
     hq: "Sydney, NSW", listing: "ASX · HKEX", founded: 2004,
     commodities: ["coal"],
     revenue: "~A$6.9B (2024)", workforce: 3500, workforceNote: "Managed operations workforce (est.)",
@@ -400,7 +400,7 @@ const COMPANIES = [
     global: [{ site: "Parent: Yankuang Energy", country: "China", lat: 35.4, lng: 116.9, c: "coal" }],
   },
   {
-    id: "anglo", name: "Anglo American", full: "Anglo American plc", color: "#7dd3fc", size: "Major",
+    id: "anglo", name: "Anglo American", full: "Anglo American plc", color: "#0369a1", size: "Major",
     hq: "London, UK", listing: "LSE · JSE", founded: 1917,
     commodities: ["coal", "manganese"],
     revenue: "~US$27B (2024)", workforce: null, workforceNote: "Australian steelmaking coal under divestment",
@@ -412,7 +412,7 @@ const COMPANIES = [
     global: [{ site: "HQ", country: "United Kingdom", lat: 51.5, lng: -0.14, c: "other" }],
   },
   {
-    id: "iluka", name: "Iluka Resources", full: "Iluka Resources Ltd", color: "#fde68a", size: "Mid-tier",
+    id: "iluka", name: "Iluka Resources", full: "Iluka Resources Ltd", color: "#65a30d", size: "Mid-tier",
     hq: "Perth, WA", listing: "ASX", founded: 1954,
     commodities: ["sands", "rare"],
     revenue: "~A$1.1B (2024)", workforce: 1000, workforceNote: "~1k employees (est.)",

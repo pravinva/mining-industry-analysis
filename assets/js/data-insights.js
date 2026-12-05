@@ -11,7 +11,7 @@ const STATE_WORKFORCE = [
 ];
 
 const ROLE_MIX = [
-  { role: "Machinery operators & drivers", pct: 28, color: "#e8a23b" },
+  { role: "Machinery operators & drivers", pct: 28, color: "#f5b700" },
   { role: "Technicians & trades workers", pct: 26, color: "#f97316" },
   { role: "Professionals (engineers, geoscientists…)", pct: 15, color: "#3b82f6" },
   { role: "Managers", pct: 10, color: "#a855f7" },
@@ -38,7 +38,7 @@ const ROLES = [
 const HIRING_FORECAST = {
   years: [2025, 2026, 2027, 2028, 2029, 2030],
   series: [
-    { label: "Automation, remote ops & data roles", color: "#e8a23b", data: [100, 112, 126, 140, 155, 170] },
+    { label: "Automation, remote ops & data roles", color: "#f5b700", data: [100, 112, 126, 140, 155, 170] },
     { label: "Mining engineers", color: "#ef4444", data: [100, 106, 112, 118, 123, 128] },
     { label: "Metallurgists & process engineers", color: "#a855f7", data: [100, 105, 111, 117, 122, 126] },
     { label: "Geologists", color: "#3b82f6", data: [100, 104, 109, 113, 116, 119] },
@@ -70,12 +70,12 @@ const EXPORTS = [
 ];
 
 const DESTINATIONS = {
-  "Iron ore": [["China", 84, "#ef4444"], ["Japan", 6, "#f8fafc"], ["South Korea", 6, "#3b82f6"], ["Taiwan", 2, "#22c55e"], ["Other", 2, "#64748b"]],
-  "Metallurgical coal": [["India", 30, "#f97316"], ["Japan", 20, "#f8fafc"], ["South Korea", 13, "#3b82f6"], ["China", 12, "#ef4444"], ["Taiwan", 6, "#22c55e"], ["Europe", 8, "#a855f7"], ["Other", 11, "#64748b"]],
-  "Thermal coal": [["Japan", 40, "#f8fafc"], ["China", 20, "#ef4444"], ["South Korea", 13, "#3b82f6"], ["Taiwan", 13, "#22c55e"], ["Other", 14, "#64748b"]],
-  LNG: [["Japan", 37, "#f8fafc"], ["China", 28, "#ef4444"], ["South Korea", 15, "#3b82f6"], ["Taiwan", 11, "#22c55e"], ["Other", 9, "#64748b"]],
+  "Iron ore": [["China", 84, "#ef4444"], ["Japan", 6, "#be123c"], ["South Korea", 6, "#3b82f6"], ["Taiwan", 2, "#22c55e"], ["Other", 2, "#64748b"]],
+  "Metallurgical coal": [["India", 30, "#f97316"], ["Japan", 20, "#be123c"], ["South Korea", 13, "#3b82f6"], ["China", 12, "#ef4444"], ["Taiwan", 6, "#22c55e"], ["Europe", 8, "#a855f7"], ["Other", 11, "#64748b"]],
+  "Thermal coal": [["Japan", 40, "#be123c"], ["China", 20, "#ef4444"], ["South Korea", 13, "#3b82f6"], ["Taiwan", 13, "#22c55e"], ["Other", 14, "#64748b"]],
+  LNG: [["Japan", 37, "#be123c"], ["China", 28, "#ef4444"], ["South Korea", 15, "#3b82f6"], ["Taiwan", 11, "#22c55e"], ["Other", 9, "#64748b"]],
   "Lithium (spodumene)": [["China", 95, "#ef4444"], ["South Korea", 3, "#3b82f6"], ["Other", 2, "#64748b"]],
-  "Copper concentrate": [["China", 35, "#ef4444"], ["Japan", 30, "#f8fafc"], ["South Korea", 15, "#3b82f6"], ["India", 8, "#f97316"], ["Other", 12, "#64748b"]],
+  "Copper concentrate": [["China", 35, "#ef4444"], ["Japan", 30, "#be123c"], ["South Korea", 15, "#3b82f6"], ["India", 8, "#f97316"], ["Other", 12, "#64748b"]],
 };
 
 const WORLD_SHARE = [

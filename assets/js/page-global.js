@@ -1,10 +1,10 @@
 const INVESTORS = [
-  { n: "Mitsubishi Corp", country: "Japan", lat: 35.68, lng: 139.76, color: "#f8fafc", stakes: [["BMA met coal (50%)", -22.25, 148.19]] },
-  { n: "Mitsui & Co", country: "Japan", lat: 35.69, lng: 139.77, color: "#f8fafc", stakes: [["BHP WAIO JVs (7%)", -23.36, 119.67], ["Robe River JV", -23.18, 118.73]] },
-  { n: "Itochu", country: "Japan", lat: 35.67, lng: 139.72, color: "#f8fafc", stakes: [["Mt Newman JV (8%)", -23.36, 119.67], ["Maules Creek", -30.52, 150.3]] },
-  { n: "Nippon Steel", country: "Japan", lat: 35.68, lng: 139.75, color: "#f8fafc", stakes: [["Robe River JV", -23.18, 118.73], ["Blackwater stake", -23.6, 148.88]] },
-  { n: "Marubeni", country: "Japan", lat: 35.69, lng: 139.75, color: "#f8fafc", stakes: [["Roy Hill (15%)", -22.62, 119.96]] },
-  { n: "INPEX", country: "Japan", lat: 35.66, lng: 139.73, color: "#f8fafc", stakes: [["Ichthys LNG (operator)", -12.55, 130.9]] },
+  { n: "Mitsubishi Corp", country: "Japan", lat: 35.68, lng: 139.76, color: "#be123c", stakes: [["BMA met coal (50%)", -22.25, 148.19]] },
+  { n: "Mitsui & Co", country: "Japan", lat: 35.69, lng: 139.77, color: "#be123c", stakes: [["BHP WAIO JVs (7%)", -23.36, 119.67], ["Robe River JV", -23.18, 118.73]] },
+  { n: "Itochu", country: "Japan", lat: 35.67, lng: 139.72, color: "#be123c", stakes: [["Mt Newman JV (8%)", -23.36, 119.67], ["Maules Creek", -30.52, 150.3]] },
+  { n: "Nippon Steel", country: "Japan", lat: 35.68, lng: 139.75, color: "#be123c", stakes: [["Robe River JV", -23.18, 118.73], ["Blackwater stake", -23.6, 148.88]] },
+  { n: "Marubeni", country: "Japan", lat: 35.69, lng: 139.75, color: "#be123c", stakes: [["Roy Hill (15%)", -22.62, 119.96]] },
+  { n: "INPEX", country: "Japan", lat: 35.66, lng: 139.73, color: "#be123c", stakes: [["Ichthys LNG (operator)", -12.55, 130.9]] },
   { n: "POSCO", country: "South Korea", lat: 36.02, lng: 129.36, color: "#3b82f6", stakes: [["Roy Hill (12.5%)", -22.62, 119.96], ["Onslow Iron", -22.1, 116.1]] },
   { n: "China Steel", country: "Taiwan", lat: 22.54, lng: 120.33, color: "#22c55e", stakes: [["Roy Hill (2.5%)", -22.62, 119.96]] },
   { n: "Formosa Plastics", country: "Taiwan", lat: 25.05, lng: 121.53, color: "#22c55e", stakes: [["Iron Bridge (31%)", -21.55, 118.95]] },
@@ -20,13 +20,13 @@ const INVESTORS = [
   { n: "Newmont", country: "USA", lat: 39.74, lng: -104.99, color: "#a855f7", stakes: [["Boddington", -32.75, 116.37], ["Cadia", -33.46, 148.99], ["Tanami", -19.98, 129.72]] },
   { n: "Alcoa", country: "USA", lat: 40.44, lng: -79.99, color: "#a855f7", stakes: [["Huntly & Willowdale", -32.6, 116.1]] },
   { n: "Chevron", country: "USA", lat: 29.76, lng: -95.37, color: "#a855f7", stakes: [["Gorgon", -20.79, 115.45], ["Wheatstone", -21.72, 115.05]] },
-  { n: "Glencore", country: "Switzerland", lat: 47.19, lng: 8.53, color: "#e8a23b", stakes: [["NSW & QLD coal", -32.33, 150.63], ["Mount Isa", -20.73, 139.49], ["McArthur River", -16.43, 136.08], ["Murrin Murrin", -28.77, 121.93]] },
-  { n: "Anglo American", country: "United Kingdom", lat: 51.5, lng: -0.14, color: "#e8a23b", stakes: [["Moranbah North", -21.92, 148.03], ["GEMCO (40%)", -13.98, 136.45]] },
-  { n: "Shell", country: "United Kingdom", lat: 51.5, lng: -0.12, color: "#e8a23b", stakes: [["Prelude FLNG", -13.79, 123.32], ["QCLNG", -23.77, 151.23]] },
+  { n: "Glencore", country: "Switzerland", lat: 47.19, lng: 8.53, color: "#f5b700", stakes: [["NSW & QLD coal", -32.33, 150.63], ["Mount Isa", -20.73, 139.49], ["McArthur River", -16.43, 136.08], ["Murrin Murrin", -28.77, 121.93]] },
+  { n: "Anglo American", country: "United Kingdom", lat: 51.5, lng: -0.14, color: "#f5b700", stakes: [["Moranbah North", -21.92, 148.03], ["GEMCO (40%)", -13.98, 136.45]] },
+  { n: "Shell", country: "United Kingdom", lat: 51.5, lng: -0.12, color: "#f5b700", stakes: [["Prelude FLNG", -13.79, 123.32], ["QCLNG", -23.77, 151.23]] },
   { n: "Gold Fields", country: "South Africa", lat: -26.2, lng: 28.05, color: "#14b8a6", stakes: [["St Ives, Agnew, Granny Smith, Gruyere", -31.22, 121.68]] },
   { n: "AngloGold Ashanti", country: "South Africa / USA", lat: -26.15, lng: 28.0, color: "#14b8a6", stakes: [["Tropicana (70%)", -29.24, 124.55]] },
-  { n: "Agnico Eagle", country: "Canada", lat: 43.65, lng: -79.38, color: "#facc15", stakes: [["Fosterville", -36.7, 144.5]] },
-  { n: "SQM", country: "Chile", lat: -33.45, lng: -70.66, color: "#facc15", stakes: [["Mt Holland (50%)", -32.1, 119.77]] },
+  { n: "Agnico Eagle", country: "Canada", lat: 43.65, lng: -79.38, color: "#ca8a04", stakes: [["Fosterville", -36.7, 144.5]] },
+  { n: "SQM", country: "Chile", lat: -33.45, lng: -70.66, color: "#ca8a04", stakes: [["Mt Holland (50%)", -32.1, 119.77]] },
 ];
 
 document.addEventListener("DOMContentLoaded", () => {
@@ -57,7 +57,7 @@ document.addEventListener("DOMContentLoaded", () => {
     layer.clearLayers();
     if (view === "out") {
       $("#viewNote").textContent = "Lines link each company's Australian base to its major overseas operations, projects, JV partners and hubs. Marker colour shows the commodity.";
-      L.circleMarker(AU, { radius: 14, color: "#fff", weight: 2, fillColor: "#e8a23b", fillOpacity: 0.85 }).bindTooltip("Australia", { permanent: true, direction: "bottom" }).addTo(layer);
+      L.circleMarker(AU, { radius: 14, color: "#fff", weight: 2, fillColor: "#f5b700", fillOpacity: 0.85 }).bindTooltip("Australia", { permanent: true, direction: "bottom" }).addTo(layer);
       outbound.filter((c) => activeCos.has(c.id)).forEach((c) => {
         c.global.forEach((g) => {
           L.polyline([AU, [g.lat, g.lng]], { color: c.color, weight: 1.4, opacity: 0.55 }).addTo(layer);
@@ -69,7 +69,7 @@ document.addEventListener("DOMContentLoaded", () => {
     } else {
       $("#viewNote").textContent = "Lines link each foreign investor's headquarters to the Australian mines and LNG projects in which it holds stakes. Colour shows the investor's home region.";
       INVESTORS.forEach((inv) => {
-        L.circleMarker([inv.lat, inv.lng], { radius: 7, color: "#0b1020", weight: 1.5, fillColor: inv.color, fillOpacity: 0.95 })
+        L.circleMarker([inv.lat, inv.lng], { radius: 7, color: "#1b2a20", weight: 1.5, fillColor: inv.color, fillOpacity: 0.95 })
           .bindPopup(`<b>${inv.n}</b> (${inv.country})<br>${inv.stakes.map((s) => "• " + s[0]).join("<br>")}`)
           .addTo(layer);
         inv.stakes.forEach(([name, lat, lng]) => {

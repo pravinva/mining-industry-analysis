@@ -5,19 +5,19 @@ document.addEventListener("DOMContentLoaded", () => {
   const map = makeMap("stateMap", { center: AU_CENTER, zoom: 4, minZoom: 3, scrollWheelZoom: false });
   MINES.forEach((m) => L.circleMarker([m.lat, m.lng], { radius: 2.5, color: COMMODITIES[m.commodity].color, weight: 0, fillOpacity: 0.7 }).addTo(map));
   STATE_WORKFORCE.forEach((s) => {
-    L.circleMarker([s.lat, s.lng], { radius: 8 + 42 * Math.sqrt(s.k / max), color: "#e8a23b", weight: 2, fillColor: "#e8a23b", fillOpacity: 0.25 })
+    L.circleMarker([s.lat, s.lng], { radius: 8 + 42 * Math.sqrt(s.k / max), color: "#f5b700", weight: 2, fillColor: "#f5b700", fillOpacity: 0.25 })
       .bindTooltip(`<b>${s.name}</b><br>~${s.k}k jobs (${Math.round((s.k / total) * 100)}%)<br>${s.focus}`, { direction: "top" })
       .addTo(map);
-    L.marker([s.lat, s.lng], { icon: L.divIcon({ className: "", html: `<div style="color:#fff;font-weight:800;font-size:13px;text-align:center;transform:translate(-50%,-50%);white-space:nowrap">${s.state}<br><span style="font-weight:600;color:#fcd34d">${s.k}k</span></div>`, iconSize: [0, 0] }) }).addTo(map);
+    L.marker([s.lat, s.lng], { icon: L.divIcon({ className: "", html: `<div style="color:#1b2a20;font-weight:800;font-size:13px;text-align:center;transform:translate(-50%,-50%);white-space:nowrap">${s.state}<br><span style="font-weight:600;color:#a16207">${s.k}k</span></div>`, iconSize: [0, 0] }) }).addTo(map);
   });
   map.fitBounds([[-43, 113], [-11, 154]]);
 
-  $("#stateBars").innerHTML = STATE_WORKFORCE.map((s) => `<div class="hbar"><div>${s.name}</div><div class="track"><div class="fill" style="width:${(s.k / max) * 100}%;background:linear-gradient(90deg,#e8a23b,#d9643a)"></div></div><div>~${s.k}k</div></div>
+  $("#stateBars").innerHTML = STATE_WORKFORCE.map((s) => `<div class="hbar"><div>${s.name}</div><div class="track"><div class="fill" style="width:${(s.k / max) * 100}%;background:linear-gradient(90deg,#f5b700,#00843d)"></div></div><div>~${s.k}k</div></div>
     <div class="muted" style="font-size:.75rem;margin:-4px 0 8px 150px">${s.focus}</div>`).join("");
 
   new Chart($("#cRoles"), {
     type: "doughnut",
-    data: { labels: ROLE_MIX.map((r) => r.role), datasets: [{ data: ROLE_MIX.map((r) => r.pct), backgroundColor: ROLE_MIX.map((r) => r.color), borderColor: "#0b1020" }] },
+    data: { labels: ROLE_MIX.map((r) => r.role), datasets: [{ data: ROLE_MIX.map((r) => r.pct), backgroundColor: ROLE_MIX.map((r) => r.color), borderColor: "#ffffff" }] },
     options: { maintainAspectRatio: false, plugins: { legend: { position: "right" }, tooltip: { callbacks: { label: (c) => `${c.label}: ~${c.raw}%` } } } },
   });
 

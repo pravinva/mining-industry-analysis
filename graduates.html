@@ -4,279 +4,115 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Careers, Data+ Mining &amp; Digital Twins · Australian Mining Industry Analysis</title>
-  <meta name="description" content="Data+ mining engineer roles, specialisation tracks, home projects, Databricks Free Edition, data sources and digital twins for UOW graduates." />
+  <meta name="description" content="Data+ mining engineer roles, specialisation tracks, UOW positioning, free student and industry platforms, home projects, data sources and digital twins." />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="assets/css/styles.css" />
 </head>
 <body>
   <main>
-    <div class="page-head">
+
+    <!-- HERO -->
+    <section class="hero">
       <div class="eyebrow">Careers · Data+ mining · Digital twins</div>
-      <h1>Becoming a Data+ mining engineer, starting from UOW</h1>
-      <p>Mining is hiring people who understand both the rock and the data. This page maps the Data+ roles, the technologies worth specialising in, how a University of Wollongong graduate can stand out, projects you can build from home (many on the free Databricks tier), the public data to use, and what a digital twin is and how to position yourself for that work.</p>
-      <div class="chips" style="margin-top:12px">
-        <a class="chip" href="#roles">1 · Roles</a>
-        <a class="chip" href="#tracks">2 · Specialise</a>
-        <a class="chip" href="#uow">3 · Stand out at UOW</a>
-        <a class="chip" href="#projects">4 · Home projects</a>
-        <a class="chip" href="#databricks">5 · Databricks Free</a>
-        <a class="chip" href="#sources">6 · Data sources</a>
-        <a class="chip" href="#tools">7 · Tools</a>
-        <a class="chip" href="#twins">8 · Digital twins</a>
-        <a class="chip" href="#positioning">9 · Positioning</a>
+      <h1>Become a Data+ mining engineer, starting from UOW</h1>
+      <p>Mining needs people who understand the rock and the data. Here is how to get there: the roles, the skills to specialise in, free platforms that mining teams actually use, projects you can build from home, and how to position yourself for digital twin work.</p>
+      <div class="hero-stats">
+        <div class="hstat"><div class="n">7</div><div class="l">Data+ roles mapped</div></div>
+        <div class="hstat"><div class="n">3</div><div class="l">Specialisation tracks</div></div>
+        <div class="hstat"><div class="n">10</div><div class="l">Free and student platforms</div></div>
+        <div class="hstat"><div class="n">8</div><div class="l">Projects for home</div></div>
       </div>
-    </div>
+      <div class="jump">
+        <a href="#roles">Roles</a><a href="#tracks">Tracks</a><a href="#uow">UOW</a><a href="#platforms">Platforms</a><a href="#projects">Projects</a><a href="#lakehouse">Lakehouse</a><a href="#sources">Data</a><a href="#twins">Digital twins</a><a href="#position">Positioning</a>
+      </div>
+    </section>
 
     <!-- 1. ROLES -->
     <section class="section" id="roles">
-      <h2>1 · Data+ mining engineer roles</h2>
-      <p class="lead">"Data+" means a mining or geoscience degree plus strong data skills. Most roles below sit between mine operations, technical services and IT/OT. A UOW engineering or science graduate can enter through any of them, then move across.</p>
-      <div class="tbl-wrap" style="max-height:none">
-        <table class="tbl">
-          <tr><th>Role</th><th>What the job is</th><th>Core tools</th><th>Where you would work</th><th>Indicative entry pay</th></tr>
-          <tr><td><b>Mining data engineer</b></td><td>Builds pipelines that bring haul, plant, historian and maintenance data into one lakehouse, and owns data quality.</td><td>Python, SQL, Spark / Databricks, Delta tables, Lakeflow or Airflow, AVEVA PI</td><td>Mine-site analytics teams; corporate technology hubs in Perth, Brisbane, Melbourne</td><td>A$110k–140k</td></tr>
-          <tr><td><b>Mine data scientist</b></td><td>Models ore grade, dispatch, energy use and recovery, and turns the results into operating decisions.</td><td>Python, scikit-learn, XGBoost, MLflow, statistics</td><td>Operations centres; corporate technical services</td><td>A$115k–145k</td></tr>
-          <tr><td><b>Reliability &amp; predictive maintenance analyst</b></td><td>Predicts failures on haul trucks, crushers, conveyors and mills to reduce unplanned downtime.</td><td>Python, time-series analysis, CMMS data (SAP PM, Maximo), vibration basics</td><td>Maintenance superintendents; OEM and service partners</td><td>A$110k–135k</td></tr>
-          <tr><td><b>Digital twin / simulation engineer</b></td><td>Builds a virtual model of a pit, plant, rail line or port, and runs what-if scenarios against live data.</td><td>Unity, NVIDIA Omniverse, CesiumJS, OpenUSD, AnyLogic or Simio, ISA-95 data models</td><td>Corporate digital teams; OEMs; engineering consultancies</td><td>A$120k–150k</td></tr>
-          <tr><td><b>Geospatial &amp; remote-sensing analyst</b></td><td>Monitors pits, tailings, stockpiles, water and rehabilitation using satellite and drone data.</td><td>QGIS, GDAL, Sentinel-2, Google Earth Engine, Python (rasterio, GeoPandas)</td><td>Environment, closure and geotech teams; consultancies</td><td>A$100k–130k</td></tr>
-          <tr><td><b>Autonomy &amp; remote-operations data specialist</b></td><td>Supports autonomous haulage and rail, dispatch, telemetry and the controllers who run them.</td><td>Fleet systems (Modular DISPATCH, Cat MineStar, Komatsu FrontRunner), Python, OPC UA</td><td>Remote operations centres in Perth and Brisbane</td><td>A$115k–140k</td></tr>
-          <tr><td><b>Mine planning analyst (data-heavy)</b></td><td>Runs short-term schedules, optimises sequencing and measures schedule risk.</td><td>Deswik, Maptek, Datamine, Python, PuLP or OR-Tools</td><td>Mine planning departments</td><td>A$105k–130k</td></tr>
-        </table>
-      </div>
-      <div class="note">Pay bands are indicative total-package ranges for graduate-to-early-career roles, based on public salary guides. Check current listings before you negotiate. Pay is not a stable benchmark in a cyclical sector.</div>
-
-      <div class="grid g3" style="margin-top:18px">
-        <div class="card"><h3>Why the combination wins</h3><p class="muted" style="margin:0">Mine sites hold far more data than they use. Most of it is in historians, spreadsheets and vendor systems. Someone who knows the process and can build the pipeline is scarce.</p></div>
-        <div class="card"><h3>Where the demand is</h3><p class="muted" style="margin:0">Autonomy and remote operations, electrification of fleets, critical-minerals processing and the gold-price expansion all need data roles. See the <a href="workforce.html">Workforce &amp; Hiring</a> page for the indicative outlook.</p></div>
-        <div class="card"><h3>Entry routes</h3><p class="muted" style="margin:0">Graduate programs at majors (<a href="companies.html">see company profiles</a>), vacation work at operations, data-focused internships, and contractor roles that lead to permanent positions.</p></div>
-      </div>
+      <h2 class="section-title"><span class="num">1</span> Data+ mining roles</h2>
+      <p class="lead">Most of these sit between mine operations, technical services and IT/OT. A UOW engineering or science graduate can enter through any of them, then move across.</p>
+      <div id="roleGrid" class="grid g4"></div>
+      <div class="note">Pay bands are indicative total-package ranges for early-career roles, from public salary guides. Demand bars are a relative view, not a forecast. Check current listings.</div>
     </section>
 
     <!-- 2. TRACKS -->
     <section class="section" id="tracks">
-      <h2>2 · Technologies to specialise in</h2>
-      <p class="lead">Pick one primary track to go deep on, and keep a working knowledge of the other two. Employers hire for a lane first, then look for range.</p>
-
-      <div class="card flat" style="margin-bottom:18px">
-        <h3>Foundation: everyone needs these</h3>
-        <div class="grid g4">
-          <div><b>Python</b><p class="muted" style="margin:4px 0 0;font-size:.86rem">pandas, NumPy, Matplotlib, Jupyter. Used in almost every role.</p></div>
-          <div><b>SQL</b><p class="muted" style="margin:4px 0 0;font-size:.86rem">Joins, window functions, time-series queries. The language of the lakehouse.</p></div>
-          <div><b>Git &amp; GitHub</b><p class="muted" style="margin:4px 0 0;font-size:.86rem">Version control and a public portfolio. Your CV is your repo.</p></div>
-          <div><b>Statistics &amp; communication</b><p class="muted" style="margin:4px 0 0;font-size:.86rem">Sampling, uncertainty, regression. Explaining results to a superintendent.</p></div>
-        </div>
+      <h2 class="section-title"><span class="num">2</span> Pick a specialisation track</h2>
+      <p class="lead">Go deep on one track and keep working knowledge of the others. Everyone starts with the same foundation.</p>
+      <div class="grid g4" style="margin-bottom:18px">
+        <div class="icon-card pop" style="--card-accent:#3776ab"><div class="big">🐍</div><h3>Python</h3><p>pandas, NumPy, Jupyter. Used in almost every role.</p></div>
+        <div class="icon-card pop" style="--card-accent:#0369a1"><div class="big">🗃️</div><h3>SQL</h3><p>Joins, window functions and time-series queries.</p></div>
+        <div class="icon-card pop" style="--card-accent:#f05032"><div class="big">🌿</div><h3>Git and GitHub</h3><p>Version control and a public portfolio. Your repo is your CV.</p></div>
+        <div class="icon-card pop" style="--card-accent:#f5b700"><div class="big">📐</div><h3>Statistics</h3><p>Sampling, uncertainty and regression, explained to a superintendent.</p></div>
       </div>
-
-      <div class="grid g3">
-        <div class="card">
-          <span class="badge op">Track A</span>
-          <h3 style="margin-top:8px">Mining data engineering</h3>
-          <p class="muted">Get the data from sensors, historians and systems into clean, governed tables that others can trust.</p>
-          <h3 style="font-size:1rem">Learn in this order</h3>
-          <ul class="ticks">
-            <li>Spark and Databricks: DataFrames, Delta Lake, medallion (bronze / silver / gold)</li>
-            <li>Lakeflow Declarative Pipelines or Airflow for scheduled pipelines</li>
-            <li>Unity Catalog for access control and lineage</li>
-            <li>Industrial data: OPC UA, MQTT, AVEVA PI concepts (tags, assets, event frames)</li>
-            <li>Data quality tests (Great Expectations or Databricks expectations)</li>
-          </ul>
-          <p style="margin-top:10px"><b>Proof:</b> a public pipeline that ingests messy site-style data and publishes a clean gold table with documentation.</p>
-          <p class="muted" style="font-size:.85rem"><b>Roles:</b> mining data engineer, OT data engineer, analytics engineer</p>
-        </div>
-        <div class="card">
-          <span class="badge dev">Track B</span>
-          <h3 style="margin-top:8px">Predictive &amp; operations analytics</h3>
-          <p class="muted">Turn data into decisions: predict failures, optimise dispatch and recovery, and quantify uncertainty.</p>
-          <h3 style="font-size:1rem">Learn in this order</h3>
-          <ul class="ticks">
-            <li>Time-series features, survival analysis, anomaly detection</li>
-            <li>scikit-learn, XGBoost, and model tracking with MLflow</li>
-            <li>Discrete-event simulation (SimPy) and queueing for fleet sizing</li>
-            <li>Optimisation with OR-Tools or PuLP (scheduling, blending)</li>
-            <li>Geostatistics basics: variograms and kriging (PyKrige, scikit-gstat)</li>
-          </ul>
-          <p style="margin-top:10px"><b>Proof:</b> a model that reduces a cost metric on a public or simulated dataset, with the business impact stated in dollars or tonnes.</p>
-          <p class="muted" style="font-size:.85rem"><b>Roles:</b> mine data scientist, reliability analyst, process analytics</p>
-        </div>
-        <div class="card">
-          <span class="badge cm">Track C</span>
-          <h3 style="margin-top:8px">Digital twins &amp; geospatial</h3>
-          <p class="muted">Model the physical site in 2D and 3D, link it to live data, and use it to test changes before they happen on site.</p>
-          <h3 style="font-size:1rem">Learn in this order</h3>
-          <ul class="ticks">
-            <li>QGIS, GDAL, coordinate reference systems, raster and vector basics</li>
-            <li>Satellite analysis: Sentinel-2 indices, change detection</li>
-            <li>3D: CesiumJS or Unity, and OpenUSD / Omniverse for industrial scenes</li>
-            <li>Standards: ISA-95 (enterprise to control data), IEC 63278 (Asset Administration Shell), ISO 23247 (digital twin framework)</li>
-            <li>Simulation: AnyLogic (free personal edition), Ventsim for ventilation</li>
-          </ul>
-          <p style="margin-top:10px"><b>Proof:</b> an interactive 3D or map view that updates from a data feed and supports a what-if question.</p>
-          <p class="muted" style="font-size:.85rem"><b>Roles:</b> digital twin engineer, simulation engineer, geospatial analyst</p>
-        </div>
-      </div>
-
-      <h3 style="margin-top:22px">Tools to know, by cost</h3>
-      <div class="tbl-wrap" style="max-height:none">
-        <table class="tbl">
-          <tr><th>Tool</th><th>Used for</th><th>Cost to learn</th></tr>
-          <tr><td><b>Python, SQL, Git</b></td><td>Everything</td><td><span class="badge op">Free</span></td></tr>
-          <tr><td><b>QGIS</b></td><td>Mine maps, GIS layers, geology</td><td><span class="badge op">Free, open source</span></td></tr>
-          <tr><td><b>Databricks Free Edition</b></td><td>Spark, Delta, SQL, notebooks, dashboards, MLflow</td><td><span class="badge op">Free tier (limited compute)</span></td></tr>
-          <tr><td><b>Google Earth Engine</b></td><td>Satellite time-series at scale</td><td><span class="badge op">Free for research and learning</span></td></tr>
-          <tr><td><b>Copernicus Data Space</b></td><td>Sentinel-1 and -2 imagery downloads</td><td><span class="badge op">Free</span></td></tr>
-          <tr><td><b>Mosquitto (MQTT broker)</b></td><td>Simulated sensor streams for twin projects</td><td><span class="badge op">Free, open source</span></td></tr>
-          <tr><td><b>CesiumJS</b></td><td>Web 3D globe and terrain for twin viewers</td><td><span class="badge op">Free (open source); Cesium ion has a free tier</span></td></tr>
-          <tr><td><b>Unity</b></td><td>Real-time 3D and simulation</td><td><span class="badge op">Free for personal use (check current terms)</span></td></tr>
-          <tr><td><b>NVIDIA Omniverse</b></td><td>OpenUSD industrial digital twins</td><td><span class="badge op">Free for individual use (check current terms)</span></td></tr>
-          <tr><td><b>AnyLogic</b></td><td>Discrete-event and agent simulation</td><td><span class="badge op">Free personal edition</span></td></tr>
-          <tr><td><b>Power BI Desktop / Tableau Public</b></td><td>Dashboards for a portfolio</td><td><span class="badge op">Free</span></td></tr>
-          <tr><td><b>Deswik, Maptek, Datamine</b></td><td>Mine planning and scheduling (industry standard)</td><td><span class="badge cm">Commercial. Ask UOW about academic or lab access.</span></td></tr>
-          <tr><td><b>AVEVA PI</b></td><td>Industrial historian, the data source at most mines</td><td><span class="badge cm">Commercial. Learn concepts from vendor documentation and trial access.</span></td></tr>
-        </table>
-      </div>
+      <div id="trackGrid" class="grid g3"></div>
     </section>
 
     <!-- 3. UOW -->
     <section class="section" id="uow">
-      <h2>3 · Standing out as a UOW graduate</h2>
-      <p class="lead">The Illawarra is a real industrial region. Coal, steel and port operations sit within an hour of campus, so use that as your local advantage. Confirm current course structure, electives and units in the UOW handbook. This page does not verify every unit.</p>
-      <div class="grid g2">
-        <div class="card">
-          <h3>Use the Illawarra as your home base</h3>
-          <ul class="ticks">
-            <li><b>Coal:</b> South32's Illawarra Metallurgical Coal operations (Appin, West Cliff, Dendrobium) are nearby. Check current status first.</li>
-            <li><b>Steel:</b> BlueScope's Port Kembla steelworks, which runs a large plant with heavy process data.</li>
-            <li><b>Port:</b> Port Kembla bulk handling links the Illawarra and Hunter coal chains.</li>
-            <li><b>Target:</b> one local project with real data (for example, a process or energy data study) gives you a story that Perth-based recruiters cannot match.</li>
-          </ul>
-        </div>
-        <div class="card">
-          <h3>Pick electives that pair with mining</h3>
-          <ul class="ticks">
-            <li><b>Data and computing:</b> databases, data mining, machine learning, cloud computing</li>
-            <li><b>Spatial:</b> GIS, remote sensing, surveying</li>
-            <li><b>Control and automation:</b> PLCs, SCADA, instrumentation, electrical systems</li>
-            <li><b>Maths:</b> statistics, optimisation, numerical methods</li>
-            <li><b>Electives in geology or geotechnics</b> make you a credible geo-data person</li>
-          </ul>
-        </div>
-        <div class="card">
-          <h3>Certifications worth the time</h3>
-          <ul class="ticks">
-            <li><b>Databricks Certified Data Engineer Associate</b>: the most direct credential for Track A</li>
-            <li><b>Microsoft Azure Data Fundamentals (DP-900)</b> or <b>Azure Fundamentals (AZ-900)</b>: cloud basics, widely requested</li>
-            <li><b>AWS Certified Cloud Practitioner</b>: common in mining tech stacks</li>
-            <li><b>QGIS or Esri training</b> for Track C</li>
-          </ul>
-        </div>
-        <div class="card">
-          <h3>Professional bodies and networks</h3>
-          <ul class="ticks">
-            <li><b>AusIMM</b> (Australasian Institute of Mining and Metallurgy): student membership, events and mentoring</li>
-            <li><b>Engineers Australia:</b> graduate membership and the pathway to Chartered status</li>
-            <li><b>Industry meetups and conferences</b> on digital mining and automation (ask AusIMM for current events)</li>
-          </ul>
-        </div>
+      <h2 class="section-title"><span class="num">3</span> Stand out as a UOW graduate</h2>
+      <p class="lead">The Illawarra is an industrial region. Coal, steel and port operations are close to campus. Confirm unit and elective details in the UOW handbook.</p>
+      <div class="grid g4">
+        <div class="icon-card pop" style="--card-accent:#00843d"><div class="big">📍</div><h3>Use the Illawarra</h3><p>Coal (South32 Illawarra), steel (BlueScope Port Kembla) and Port Kembla bulk handling are local. A local data project is a story Perth recruiters cannot match.</p></div>
+        <div class="icon-card pop" style="--card-accent:#f5b700"><div class="big">🧩</div><h3>Choose electives</h3><p>Databases, machine learning, GIS and remote sensing, PLC and SCADA, statistics, optimisation, and geology or geotechnics.</p></div>
+        <div class="icon-card pop" style="--card-accent:#0369a1"><div class="big">🏅</div><h3>Certify the skills</h3><p>Databricks Certified Data Engineer Associate. Microsoft DP-900 or AZ-900. AWS Cloud Practitioner. QGIS or Esri training.</p></div>
+        <div class="icon-card pop" style="--card-accent:#b45309"><div class="big">🤝</div><h3>Join the networks</h3><p>AusIMM student membership, Engineers Australia graduate membership, and industry events on digital mining.</p></div>
       </div>
 
-      <h3 style="margin-top:22px">A 12-month plan from where you are now</h3>
-      <div class="grid g2">
-        <div class="timeline">
-          <div class="ev"><div class="yr">Months 1–3</div><div>Learn Python, SQL and Git. Finish Databricks Free Edition onboarding. Start a GitHub profile with one small project.</div></div>
-          <div class="ev"><div class="yr">Months 4–6</div><div>Build Project 1 (lakehouse) and Project 5 (price dashboard). Write a short post on each and share it on LinkedIn.</div></div>
-          <div class="ev"><div class="yr">Months 7–9</div><div>Pick a track. Build one advanced project from the list below. Apply for vacation or summer roles at operations and tech hubs.</div></div>
-          <div class="ev"><div class="yr">Months 10–12</div><div>Sit one certification. Finish the capstone or thesis on a data topic. Target graduate programs with a portfolio, not just a transcript.</div></div>
-        </div>
-        <div class="card flat">
-          <h3>What to put on your CV</h3>
-          <ul class="ticks">
-            <li>Three public projects with a one-line outcome each (for example: "reduced simulated truck queue time 14% by changing shovel-to-truck ratio")</li>
-            <li>Named tools in context, not as a keyword list</li>
-            <li>One certification, and the date you earned it</li>
-            <li>Any work at a site, plant or lab, described with numbers</li>
-          </ul>
-        </div>
+      <h3 style="margin:28px 0 14px;color:var(--green-dark)">Your 12-month route</h3>
+      <div class="stepper">
+        <div class="st"><div class="dot">1</div><h4>Months 1–3</h4><p>Python, SQL, Git. One free platform set up. First public repo.</p></div>
+        <div class="st"><div class="dot">2</div><h4>Months 4–6</h4><p>Build Projects 1 and 5. Write a short post on each.</p></div>
+        <div class="st"><div class="dot">3</div><h4>Months 7–9</h4><p>Pick a track. Build an advanced project. Apply for vacation roles.</p></div>
+        <div class="st"><div class="dot">4</div><h4>Months 10–12</h4><p>Sit one certification. Target graduate programs with a portfolio.</p></div>
       </div>
     </section>
 
-    <!-- 4. PROJECTS -->
+    <!-- 4. PLATFORMS -->
+    <section class="section" id="platforms">
+      <h2 class="section-title"><span class="num">4</span> Free and student platforms</h2>
+      <p class="lead">You do not need a paid licence to learn the stack. These are free, student-friendly and widely seen in mining job ads and projects.</p>
+      <div class="explode-frame" id="platformHub" style="margin-bottom:18px"></div>
+      <div class="chips" style="margin-bottom:14px">
+        <span class="pill free">Free</span><span class="pill student">Student offer</span><span class="pill trial">Free trial</span><span class="pill lic">Via UOW licence</span>
+      </div>
+      <div id="platformGrid" class="grid g4"></div>
+      <div class="quote-band" style="margin-top:18px">
+        <p><b>Check what mining teams ask for.</b> Search LinkedIn or Seek for the tool names in Perth, Brisbane and Wollongong job ads. Whichever platforms appear most often are the ones to learn first.</p>
+      </div>
+    </section>
+
+    <!-- 5. PROJECTS -->
     <section class="section" id="projects">
-      <h2>4 · Projects you can build from home</h2>
-      <p class="lead">Each project uses free or public data, runs on a laptop or the Databricks Free Edition, and maps to one of the three tracks. Keep each one small and finish it. A finished project with a clear write-up beats an unfinished large one.</p>
-      <div class="tbl-wrap" style="max-height:none">
-        <table class="tbl">
-          <tr><th>#</th><th>Project</th><th>What you build</th><th>Data</th><th>Tools</th><th>Effort</th><th>Track</th></tr>
-          <tr><td>1</td><td><b>Mining production lakehouse</b></td><td>Bronze, silver and gold tables of production and emissions by site and commodity, with a dashboard of tonnes and emissions intensity.</td><td>Clean Energy Regulator NGER facility data; Geoscience Australia Operating Mines data</td><td>Databricks Free Edition, SQL, PySpark, AI/BI dashboard</td><td>1–2 weekends</td><td>A</td></tr>
-          <tr><td>2</td><td><b>Haul fleet simulation</b></td><td>A discrete-event model of trucks, shovels and dumps. Find the truck-to-shovel ratio that maximises tonnes per hour. Measure queue time.</td><td>Synthetic, with cycle-time assumptions you state and justify</td><td>Python, SimPy, pandas, Streamlit</td><td>1 weekend</td><td>B / C</td></tr>
-          <tr><td>3</td><td><b>Predictive maintenance</b></td><td>Failure prediction and an alert threshold, with survival-style thinking. Log experiments in MLflow.</td><td>UCI AI4I 2020 Predictive Maintenance dataset (a stand-in for equipment data; say so in your write-up)</td><td>Python, scikit-learn, XGBoost, MLflow on Databricks</td><td>1–2 weekends</td><td>B</td></tr>
-          <tr><td>4</td><td><b>Pit and tailings change detection</b></td><td>Sentinel-2 time series over an open pit or tailings dam. Compute water and vegetation indices and flag change over time.</td><td>Copernicus Sentinel-2 imagery; mine boundaries from OpenStreetMap or Geoscience Australia</td><td>QGIS, Google Earth Engine or rasterio, GeoPandas</td><td>2 weekends</td><td>C</td></tr>
-          <tr><td>5</td><td><b>Commodity price and AUD dashboard</b></td><td>Iron ore price against AUD/USD, with a simple model of how a currency move changes A$ revenue at a given tonnage.</td><td>FRED series PIORECRUSDM (iron ore, 62% Fe) and DEXUSAL (AUD/USD)</td><td>Databricks SQL, AI/BI dashboard, or Streamlit</td><td>Half a weekend</td><td>A / B</td></tr>
-          <tr><td>6</td><td><b>Block model and kriging</b></td><td>Interpolate grade from drill-hole samples to a 3D block model. Show uncertainty as well as the estimate.</td><td>Public drill-hole data from state geological surveys, or a synthetic deposit you generate</td><td>Python, PyKrige or scikit-gstat, PyVista, QGIS</td><td>2 weekends</td><td>B / C</td></tr>
-          <tr><td>7</td><td><b>Mini digital twin of a conveyor</b></td><td>Simulated sensor readings stream over MQTT into a lakehouse. A 3D or map view shows live status, and a rule flags a belt-slip or overheating event.</td><td>Synthetic sensor stream you generate</td><td>Mosquitto, Python, Databricks, CesiumJS or Three.js</td><td>2–3 weekends</td><td>C</td></tr>
-          <tr><td>8</td><td><b>Incident narrative classification</b></td><td>Classify mine incident narratives into categories, then rank causes with a Pareto chart. Compare an LLM-based classifier with a simple baseline.</td><td>US MSHA mine accident and injury data (public)</td><td>Databricks SQL with <code>ai_classify</code> or a Python model, dashboard</td><td>2 weekends</td><td>A / B</td></tr>
-        </table>
-      </div>
-
-      <div class="grid g3" style="margin-top:18px">
-        <div class="card"><h3>Make each project portfolio-ready</h3><ul class="ticks"><li>A README with the question, the data, the method and the result</li><li>One chart or screenshot at the top</li><li>Assumptions listed, with a note on what would change them</li></ul></div>
-        <div class="card"><h3>Be honest about synthetic data</h3><p class="muted" style="margin:0">Where you use a stand-in dataset, say so. Employers respect a clear method far more than a dataset that looks real but is not.</p></div>
-        <div class="card"><h3>Keep it public and safe</h3><p class="muted" style="margin:0">Use public or synthetic data only. Do not publish any confidential company data, even from a past job or placement.</p></div>
-      </div>
+      <h2 class="section-title"><span class="num">5</span> Eight projects to build from home</h2>
+      <p class="lead">Public or synthetic data, a laptop, and one free platform each. Finish small projects rather than starting big ones.</p>
+      <div id="projectGrid" class="grid g4"></div>
     </section>
 
-    <!-- 5. DATABRICKS -->
-    <section class="section" id="databricks">
-      <h2>5 · Using the Databricks Free Edition</h2>
-      <p class="lead">Databricks Free Edition gives you a personal workspace at no cost with serverless compute, notebooks, SQL, Delta tables, Unity Catalog, dashboards and MLflow. It is limited in compute and features compared with paid workspaces, and those limits change, so check the current terms when you sign up.</p>
+    <!-- 6. LAKEHOUSE -->
+    <section class="section" id="lakehouse">
+      <h2 class="section-title"><span class="num">6</span> Project 1 as an exploded lakehouse</h2>
+      <p class="lead">Each layer adds one thing: raw files become trusted tables, which become a decision. Pull the layers apart to see where quality checks sit.</p>
+      <div class="grid" style="grid-template-columns: 1.4fr 1fr; align-items:start">
+        <div class="explode-frame" id="lakehouseStack"></div>
+        <div>
+          <div class="quote-band" style="margin-bottom:14px">
+            <p><b>Works on:</b> Databricks Free Edition, Microsoft Fabric lakehouse (student trial), or Google Colab with DuckDB for a fully local version.</p>
+          </div>
+          <details class="card" style="padding:14px 16px">
+            <summary style="cursor:pointer;font-weight:700;color:var(--green-dark)">Show the PySpark bronze, silver and gold code</summary>
+            <pre style="background:var(--panel-2);border:1px solid var(--line);border-radius:12px;padding:14px;overflow:auto;font-size:.8rem;margin-top:12px"><code>from pyspark.sql import functions as F
 
-      <div class="grid g2">
-        <div class="card">
-          <h3>Get started</h3>
-          <ol class="ticks">
-            <li>Search for <b>Databricks Free Edition</b> and sign up with a personal email. No payment details are needed.</li>
-            <li>Open the workspace and create a catalog and schema for your project (or use the default one).</li>
-            <li>Create a Volume, then upload your raw CSV files to it.</li>
-            <li>Create a notebook (Python or SQL) and attach it to serverless compute.</li>
-            <li>Build bronze, silver and gold tables. Then add an AI/BI dashboard on the gold tables.</li>
-          </ol>
-        </div>
-        <div class="card">
-          <h3>What the free tier is good for</h3>
-          <ul class="ticks">
-            <li>Projects 1, 3, 5 and 8 fully, with small to medium datasets</li>
-            <li>Learning Spark, Delta, Unity Catalog and medallion design for the Databricks Data Engineer certification</li>
-            <li>Dashboards and MLflow experiment tracking for portfolio write-ups</li>
-          </ul>
-          <h3 style="margin-top:12px">What to watch</h3>
-          <ul class="ticks">
-            <li>Compute limits: keep datasets small and avoid long-running jobs</li>
-            <li>Limited GPU and cluster options, so use CPU models for projects</li>
-            <li>Use public or synthetic data only, and check the terms before sharing anything</li>
-          </ul>
-        </div>
-      </div>
+CAT, SCH = "&lt;catalog&gt;", "&lt;schema&gt;"
 
-      <h3 style="margin-top:22px">Project 1 pipeline: medallion design</h3>
-      <div class="flow">
-        <div class="step"><div class="ic">📥</div><div class="t">Raw files in a Volume</div><div class="d">CSV or Excel, as published, never edited</div></div><div class="arrow"></div>
-        <div class="step"><div class="ic">🥉</div><div class="t">Bronze</div><div class="d">Raw tables, every load kept, with the source file name and load time</div></div><div class="arrow"></div>
-        <div class="step"><div class="ic">🥈</div><div class="t">Silver</div><div class="d">Typed, cleaned, de-duplicated, units standardised, quality checks</div></div><div class="arrow"></div>
-        <div class="step"><div class="ic">🥇</div><div class="t">Gold</div><div class="d">Business metrics: tonnes, emissions intensity, A$ per tonne</div></div><div class="arrow"></div>
-        <div class="step"><div class="ic">📊</div><div class="t">Dashboard</div><div class="d">AI/BI dashboard or Streamlit, with a short write-up</div></div>
-      </div>
-
-      <pre style="background:#0d1430;border:1px solid var(--line);border-radius:12px;padding:14px;overflow:auto;font-size:.85rem;margin-top:14px"><code>from pyspark.sql import functions as F
-
-CAT, SCH = "&lt;catalog&gt;", "&lt;schema&gt;"   # your Free Edition catalog and schema
-
-# Bronze: raw, as loaded, with lineage columns
+# Bronze: raw as loaded, with lineage
 raw = (spark.read.option("header", True)
        .csv("/Volumes/&lt;catalog&gt;/&lt;schema&gt;/raw/mine_production.csv")
        .withColumn("_source_file", F.input_file_name())
        .withColumn("_loaded_at", F.current_timestamp()))
 raw.write.mode("overwrite").saveAsTable(f"{CAT}.{SCH}.bronze_mine_production")
 
-# Silver: typed, cleaned, de-duplicated, with a basic quality gate
+# Silver: typed, cleaned, de-duplicated, with a quality gate
 silver = (spark.table(f"{CAT}.{SCH}.bronze_mine_production")
           .withColumn("tonnes", F.col("tonnes").cast("double"))
           .withColumn("period", F.to_date("period"))
@@ -289,236 +125,112 @@ silver.write.mode("overwrite").saveAsTable(f"{CAT}.{SCH}.silver_mine_production"
 gold = (silver.groupBy("commodity", F.year("period").alias("year"))
         .agg(F.sum("tonnes").alias("tonnes")))
 gold.write.mode("overwrite").saveAsTable(f"{CAT}.{SCH}.gold_production_by_commodity")</code></pre>
-      <div class="note">The column names are placeholders. Match them to the file you download. Once this works, add a scheduled job or a Lakeflow pipeline, and add tests on the silver layer.</div>
+            <p class="muted" style="font-size:.8rem;margin:8px 0 0">Column names are placeholders. Match them to your file.</p>
+          </details>
+        </div>
+      </div>
     </section>
 
-    <!-- 6. DATA SOURCES -->
+    <!-- 7. DATA SOURCES -->
     <section class="section" id="sources">
-      <h2>6 · Data sources</h2>
-      <p class="lead">Public Australian and global datasets that cover mines, production, prices, emissions, workforce and imagery. Check each licence and terms of use before you publish.</p>
-      <div class="tbl-wrap" style="max-height:none">
-        <table class="tbl">
-          <tr><th>Source</th><th>What is in it</th><th>Format</th><th>Good for</th></tr>
-          <tr><td><a href="https://www.ga.gov.au/" target="_blank" rel="noopener">Geoscience Australia</a></td><td>Australian Operating Mines dataset, mineral resources, geophysics and geology data</td><td>Shapefile, GeoJSON, CSV</td><td>Projects 1, 4, 6; map layers</td></tr>
-          <tr><td><a href="https://www.data.gov.au/" target="_blank" rel="noopener">data.gov.au</a></td><td>Federal open data catalogue, with many energy, environment and resources sets</td><td>CSV, API</td><td>Any project; finding datasets</td></tr>
-          <tr><td><a href="https://www.dmp.wa.gov.au/" target="_blank" rel="noopener">WA Department of Mines (GSWA / MINEDEX)</a></td><td>WA mine, tenement and drill-hole data</td><td>CSV, shapefile</td><td>Projects 4, 6; WA production context</td></tr>
-          <tr><td><a href="https://www.data.qld.gov.au/" target="_blank" rel="noopener">Queensland open data</a> and <a href="https://data.nsw.gov.au/" target="_blank" rel="noopener">NSW open data</a></td><td>State mine, geology and resources datasets</td><td>CSV, shapefile, API</td><td>Coal and mineral projects; state comparisons</td></tr>
-          <tr><td><a href="https://cer.gov.au/" target="_blank" rel="noopener">Clean Energy Regulator (NGER data)</a></td><td>Facility-level emissions and energy for reporting businesses, including mines</td><td>CSV, Excel</td><td>Project 1; emissions intensity</td></tr>
-          <tr><td><a href="https://aemo.com.au/energy-systems/data-nem" target="_blank" rel="noopener">AEMO data</a></td><td>National Electricity Market dispatch, prices and generation</td><td>CSV</td><td>Energy, power-price and battery projects</td></tr>
-          <tr><td><a href="https://fred.stlouisfed.org/" target="_blank" rel="noopener">FRED (St Louis Fed)</a></td><td>Iron ore price (PIORECRUSDM), AUD/USD (DEXUSAL), many commodity series</td><td>CSV, API</td><td>Project 5; price analysis</td></tr>
-          <tr><td><a href="https://www.abs.gov.au/" target="_blank" rel="noopener">Australian Bureau of Statistics</a></td><td>Labour force by industry and state, census occupation data, mining statistics</td><td>CSV, Excel</td><td>Workforce and hiring analysis</td></tr>
-          <tr><td><a href="https://www.jobsandskills.gov.au/" target="_blank" rel="noopener">Jobs and Skills Australia</a></td><td>Occupation projections and the Occupation Shortage List</td><td>CSV, PDF</td><td>Career and hiring analysis</td></tr>
-          <tr><td><a href="https://dataspace.copernicus.eu/" target="_blank" rel="noopener">Copernicus Data Space</a></td><td>Sentinel-1 and Sentinel-2 satellite imagery</td><td>GeoTIFF, JP2</td><td>Project 4; change detection</td></tr>
-          <tr><td><a href="https://earthengine.google.com/" target="_blank" rel="noopener">Google Earth Engine</a></td><td>Catalogue of satellite archives with server-side analysis</td><td>JavaScript / Python API</td><td>Project 4 at scale</td></tr>
-          <tr><td><a href="https://earthexplorer.usgs.gov/" target="_blank" rel="noopener">USGS EarthExplorer</a></td><td>Landsat archives and elevation data</td><td>GeoTIFF</td><td>Terrain and long-run change</td></tr>
-          <tr><td><a href="https://www.msha.gov/data-and-reports" target="_blank" rel="noopener">US MSHA data</a></td><td>Mine accident, injury and inspection records</td><td>CSV</td><td>Project 8; safety analytics</td></tr>
-          <tr><td><a href="https://archive.ics.uci.edu/dataset/601" target="_blank" rel="noopener">UCI AI4I 2020</a></td><td>Synthetic predictive-maintenance dataset</td><td>CSV</td><td>Project 3 (state that it is a stand-in)</td></tr>
-          <tr><td><a href="https://www.openstreetmap.org/" target="_blank" rel="noopener">OpenStreetMap</a></td><td>Roads, rail, mine outlines and infrastructure</td><td>PBF, GeoJSON (via Overpass)</td><td>Project 4; maps</td></tr>
-          <tr><td><a href="http://www.bom.gov.au/climate/data/" target="_blank" rel="noopener">Bureau of Meteorology</a></td><td>Rainfall, temperature and wind observations</td><td>CSV</td><td>Water and weather effects on operations</td></tr>
-          <tr><td><a href="https://www.asx.com.au/" target="_blank" rel="noopener">ASX company announcements</a></td><td>Quarterly production reports, reserves and resource statements</td><td>PDF, HTML</td><td>Benchmarking operators; project 2 and 5 inputs</td></tr>
-        </table>
-      </div>
-    </section>
-
-    <!-- 7. TOOLS -->
-    <section class="section" id="tools">
-      <h2>7 · A starter toolkit for each project</h2>
-      <div class="grid g3">
-        <div class="card"><h3>Data and analytics</h3><ul class="ticks"><li>Python with pandas, NumPy and Jupyter</li><li>DuckDB for quick local SQL on large CSV files</li><li>Databricks Free Edition for Spark, Delta and dashboards</li><li>Streamlit for a quick web app</li></ul></div>
-        <div class="card"><h3>Geospatial and 3D</h3><ul class="ticks"><li>QGIS for maps and layers</li><li>GDAL, rasterio, GeoPandas</li><li>PyVista for 3D block models</li><li>CesiumJS or Three.js for a browser-based twin</li></ul></div>
-        <div class="card"><h3>Simulation and streaming</h3><ul class="ticks"><li>SimPy for discrete-event simulation</li><li>Mosquitto for MQTT sensor simulation</li><li>AnyLogic personal edition for larger models</li><li>Docker for repeatable local setups</li></ul></div>
-      </div>
-      <div class="note">Start with the free items. Only buy or request a commercial licence once a specific job asks for it.</div>
+      <h2 class="section-title"><span class="num">7</span> Public data sources</h2>
+      <p class="lead">Check each licence before you publish. Click a tile to open the source.</p>
+      <div id="sourceGrid" class="grid g4"></div>
     </section>
 
     <!-- 8. DIGITAL TWINS -->
     <section class="section" id="twins">
-      <h2>8 · Digital twins: what they are and how mining uses them</h2>
-      <p class="lead"><b>A digital twin is a virtual model of a physical asset, process or site, kept in step with the real thing by live data, and used to understand, predict and test decisions.</b> A 3D picture of a pit is not a twin by itself. A twin needs a data link to the real asset, and ideally a way to act on the results.</p>
-
-      <h3>The three levels</h3>
-      <p class="muted" style="font-size:.9rem">The Kritzinger et al. (2018) classification is a common way to tell these apart.</p>
-      <div class="tbl-wrap" style="max-height:none">
-        <table class="tbl">
-          <tr><th>Level</th><th>Data flow</th><th>Example at a mine</th></tr>
-          <tr><td><b>Digital model</b></td><td>No automatic data link. The model is updated by hand or built once.</td><td>A pit design or 3D plant layout used for planning</td></tr>
-          <tr><td><b>Digital shadow</b></td><td>Automatic one-way flow from the physical asset to the model.</td><td>A dashboard of live truck positions and payloads over a 3D pit</td></tr>
-          <tr><td><b>Digital twin</b></td><td>Two-way flow. The model is used to change the physical asset through decisions, set-points or dispatch.</td><td>A simulation that re-plans truck dispatch from live queue data, and sends the new plan to the fleet</td></tr>
-        </table>
+      <h2 class="section-title"><span class="num">8</span> Digital twins</h2>
+      <div class="quote-band" style="margin-bottom:20px;font-size:1.05rem">
+        <p><b>A digital twin is a virtual model of an asset, process or site, kept in step with the real thing by live data, and used to predict and test decisions.</b> A 3D picture on its own is not a twin. The twin needs a live data link and a way to act on the result.</p>
       </div>
 
-      <h3 style="margin-top:22px">The loop in one picture</h3>
-      <div class="diagram">
-        <svg viewBox="0 0 900 290" role="img" aria-label="Digital twin feedback loop">
-          <defs>
-            <marker id="arr" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 Z" fill="#e8a23b"/></marker>
-          </defs>
-          <rect x="30" y="40" width="200" height="70" rx="12" fill="#1b2547" stroke="#263257"/>
-          <text x="130" y="68" fill="#e6e9f5" font-size="14" font-weight="700" text-anchor="middle" font-family="Inter, sans-serif">Physical asset</text>
-          <text x="130" y="90" fill="#9aa3c4" font-size="11" text-anchor="middle" font-family="Inter, sans-serif">haul truck · conveyor · plant</text>
+      <h3 style="color:var(--green-dark);margin-bottom:12px">Three levels of maturity</h3>
+      <div id="levelRow" class="level-row"></div>
 
-          <rect x="340" y="40" width="200" height="70" rx="12" fill="#1b2547" stroke="#263257"/>
-          <text x="440" y="68" fill="#e6e9f5" font-size="14" font-weight="700" text-anchor="middle" font-family="Inter, sans-serif">Sensors &amp; historian</text>
-          <text x="440" y="90" fill="#9aa3c4" font-size="11" text-anchor="middle" font-family="Inter, sans-serif">OPC UA · MQTT · PI tags</text>
-
-          <rect x="650" y="40" width="200" height="70" rx="12" fill="#1b2547" stroke="#263257"/>
-          <text x="750" y="68" fill="#e6e9f5" font-size="14" font-weight="700" text-anchor="middle" font-family="Inter, sans-serif">Data platform</text>
-          <text x="750" y="90" fill="#9aa3c4" font-size="11" text-anchor="middle" font-family="Inter, sans-serif">lakehouse · governed tables</text>
-
-          <rect x="650" y="200" width="200" height="70" rx="12" fill="#2a1d0f" stroke="#e8a23b"/>
-          <text x="750" y="228" fill="#fde68a" font-size="14" font-weight="700" text-anchor="middle" font-family="Inter, sans-serif">Twin model</text>
-          <text x="750" y="250" fill="#9aa3c4" font-size="11" text-anchor="middle" font-family="Inter, sans-serif">physics · simulation · ML · 3D</text>
-
-          <rect x="340" y="200" width="200" height="70" rx="12" fill="#2a1d0f" stroke="#e8a23b"/>
-          <text x="440" y="228" fill="#fde68a" font-size="14" font-weight="700" text-anchor="middle" font-family="Inter, sans-serif">Decisions</text>
-          <text x="440" y="250" fill="#9aa3c4" font-size="11" text-anchor="middle" font-family="Inter, sans-serif">what-if · optimise · alert</text>
-
-          <rect x="30" y="200" width="200" height="70" rx="12" fill="#2a1d0f" stroke="#e8a23b"/>
-          <text x="130" y="228" fill="#fde68a" font-size="14" font-weight="700" text-anchor="middle" font-family="Inter, sans-serif">Actuation</text>
-          <text x="130" y="250" fill="#9aa3c4" font-size="11" text-anchor="middle" font-family="Inter, sans-serif">dispatch · set-points · work orders</text>
-
-          <line x1="230" y1="75" x2="336" y2="75" stroke="#e8a23b" stroke-width="2.5" marker-end="url(#arr)"/>
-          <line x1="540" y1="75" x2="646" y2="75" stroke="#e8a23b" stroke-width="2.5" marker-end="url(#arr)"/>
-          <line x1="750" y1="114" x2="750" y2="196" stroke="#e8a23b" stroke-width="2.5" marker-end="url(#arr)"/>
-          <line x1="646" y1="235" x2="544" y2="235" stroke="#e8a23b" stroke-width="2.5" marker-end="url(#arr)"/>
-          <line x1="336" y1="235" x2="234" y2="235" stroke="#e8a23b" stroke-width="2.5" marker-end="url(#arr)"/>
-          <line x1="130" y1="196" x2="130" y2="118" stroke="#e8a23b" stroke-width="2.5" marker-end="url(#arr)"/>
-
-          <text x="283" y="62" fill="#9aa3c4" font-size="10" text-anchor="middle" font-family="Inter, sans-serif">telemetry</text>
-          <text x="593" y="62" fill="#9aa3c4" font-size="10" text-anchor="middle" font-family="Inter, sans-serif">stream &amp; store</text>
-          <text x="762" y="160" fill="#9aa3c4" font-size="10" font-family="Inter, sans-serif">model &amp; simulate</text>
-          <text x="593" y="256" fill="#9aa3c4" font-size="10" text-anchor="middle" font-family="Inter, sans-serif">recommend</text>
-          <text x="283" y="256" fill="#9aa3c4" font-size="10" text-anchor="middle" font-family="Inter, sans-serif">send plan</text>
-          <text x="142" y="164" fill="#9aa3c4" font-size="10" font-family="Inter, sans-serif">control</text>
-          <text x="450" y="150" fill="#e6e9f5" font-size="12" text-anchor="middle" font-family="Inter, sans-serif">closed loop: the twin changes what the asset does</text>
-        </svg>
-      </div>
-      <div class="diagram-cap">Schematic. The loop is what separates a digital twin from a dashboard or a 3D model.</div>
-
-      <h3 style="margin-top:22px">How mining uses digital twins</h3>
-      <div class="tbl-wrap" style="max-height:none">
-        <table class="tbl">
-          <tr><th>Use case</th><th>What the twin does</th><th>Where you see it in this app's data</th></tr>
-          <tr><td><b>Mine planning</b></td><td>Simulates pit designs, schedules and cut-off grades before anything is mined. Compares options on NPV and risk.</td><td>Planning tools in the <a href="operations.html">Mines &amp; Tech</a> page</td></tr>
-          <tr><td><b>Fleet dispatch</b></td><td>Simulates truck and shovel cycle times, queues and fleet size. Re-plans dispatch from live queue data.</td><td>Autonomous haulage at <a href="companies.html#rio">Rio Tinto</a>, <a href="companies.html#bhp">BHP</a> and <a href="companies.html#fmg">Fortescue</a></td></tr>
-          <tr><td><b>Remote operations</b></td><td>A central control room runs mine, rail and port from live data. Its models act as a working twin of the chain.</td><td>Operations centres on the <a href="operations.html">Mines &amp; Tech</a> map</td></tr>
-          <tr><td><b>Rail and port</b></td><td>Simulates train schedules, stockyards and ship loading to find the constraint in the chain.</td><td>Pilbara rail and ports on the <a href="supply-chain.html">Supply Chain</a> map</td></tr>
-          <tr><td><b>Process plant</b></td><td>Models grinding and flotation circuits. Tunes set-points to lift recovery or throughput.</td><td>Concentrators such as <a href="companies.html#evn">Evolution</a>'s and Greenbushes</td></tr>
-          <tr><td><b>Geotechnical monitoring</b></td><td>Links radar and prism monitoring data to a 3D pit model to warn when a wall moves.</td><td>Deep open pits like KCGM on the <a href="index.html">map</a></td></tr>
-          <tr><td><b>Ventilation and underground</b></td><td>Models airflow, heat and gas in the underground network, and tests emergency scenarios.</td><td>Underground mines such as Cadia and Olympic Dam</td></tr>
-          <tr><td><b>Decarbonisation</b></td><td>Tests battery-electric fleet charging, renewable microgrids and their effect on cost and emissions.</td><td>Fortescue's electric trucks and Agnew's microgrid</td></tr>
-          <tr><td><b>Training and safety</b></td><td>Lets operators practise isolations, emergencies and autonomous-system handover in 3D before they do it on site.</td><td>Operator training across the sector</td></tr>
-          <tr><td><b>Closure and rehabilitation</b></td><td>Models landform evolution, water and cover performance over decades.</td><td>Closed sites such as Argyle on the <a href="index.html">map</a></td></tr>
-        </table>
+      <h3 style="color:var(--green-dark);margin:30px 0 12px">Inside a haul truck: what each part tells the twin</h3>
+      <div class="grid" style="grid-template-columns: 1.5fr 1fr; align-items:start">
+        <div class="explode-frame" id="truck"></div>
+        <div id="truckLegend" class="legend-stack"></div>
       </div>
 
-      <div class="grid g2" style="margin-top:18px">
-        <div class="card">
-          <h3>What a mining twin is built from</h3>
-          <div class="flow vertical">
-            <div class="step"><div class="ic">🗺️</div><div class="t">Geometry</div><div class="d">Pit surfaces, plant 3D models, terrain (GIS and CAD)</div></div><div class="arrow"></div>
-            <div class="step"><div class="ic">📡</div><div class="t">Live data</div><div class="d">Telemetry, historian tags, maintenance records, weather</div></div><div class="arrow"></div>
-            <div class="step"><div class="ic">🧮</div><div class="t">Models</div><div class="d">Physics, discrete-event simulation, machine learning</div></div><div class="arrow"></div>
-            <div class="step"><div class="ic">🖥️</div><div class="t">Viewer and decisions</div><div class="d">3D or map view, alerts, what-if scenarios, work orders</div></div>
+      <h3 style="color:var(--green-dark);margin:30px 0 12px">The closed loop</h3>
+      <div class="explode-frame" id="loop"></div>
+
+      <h3 style="color:var(--green-dark);margin:30px 0 12px">Exploded view of a mining twin stack</h3>
+      <div class="grid" style="grid-template-columns: 1.4fr 1fr; align-items:start">
+        <div class="explode-frame" id="twinStack"></div>
+        <div>
+          <div class="quote-band" style="margin-bottom:14px">
+            <p><b>Standards to name in interviews:</b> ISA-95 for enterprise-to-control data. IEC 63278 (Asset Administration Shell) for describing assets. ISO 23247 as a twin reference framework. OpenUSD for 3D scenes.</p>
+          </div>
+          <div class="card" style="padding:14px 16px">
+            <h3 style="font-size:1rem">Build a small twin for your portfolio</h3>
+            <ul class="check">
+              <li>Pick one asset: a conveyor, a crusher or one truck</li>
+              <li>Simulate its sensor data and publish it over MQTT</li>
+              <li>Land it in a lakehouse as bronze, silver and gold</li>
+              <li>Show it live in a 3D or map view with status colours</li>
+              <li>Close the loop: one rule that changes a set-point or sends a work order</li>
+            </ul>
           </div>
         </div>
-        <div class="card">
-          <h3>Standards to know by name</h3>
-          <ul class="ticks">
-            <li><b>ISA-95</b>: how enterprise systems connect to control systems. The language of "level 3 to level 4" data.</li>
-            <li><b>IEC 63278 (Asset Administration Shell)</b>: a standard way to describe an asset and its data, widely used in industrial twins.</li>
-            <li><b>ISO 23247</b>: a reference framework for digital twins in manufacturing, often adapted to plants.</li>
-            <li><b>OpenUSD</b>: an open 3D scene format used by Omniverse and industrial twin tools.</li>
-          </ul>
-        </div>
       </div>
 
-      <h3 style="margin-top:22px">Build a small twin for your portfolio</h3>
-      <div class="flow">
-        <div class="step"><div class="ic">🛠️</div><div class="t">1. Pick one asset</div><div class="d">A conveyor, a crusher or one haul truck</div></div><div class="arrow"></div>
-        <div class="step"><div class="ic">🧪</div><div class="t">2. Simulate the data</div><div class="d">Python publishes MQTT readings with realistic noise and faults</div></div><div class="arrow"></div>
-        <div class="step"><div class="ic">🥉</div><div class="t">3. Land it on Databricks</div><div class="d">Bronze, silver and gold, as in Project 1</div></div><div class="arrow"></div>
-        <div class="step"><div class="ic">🎛️</div><div class="t">4. Show it live</div><div class="d">A 3D or map view with status colours and a fault alert</div></div><div class="arrow"></div>
-        <div class="step"><div class="ic">🔁</div><div class="t">5. Close the loop</div><div class="d">One rule that changes a set-point or sends a work order</div></div>
-      </div>
-      <div class="note">Step 5 is the part most candidates skip. It is what makes the project a twin rather than a dashboard, and it is the best talking point in an interview.</div>
+      <h3 style="color:var(--green-dark);margin:30px 0 12px">How mining uses digital twins</h3>
+      <div id="useGrid" class="grid g4"></div>
     </section>
 
     <!-- 9. POSITIONING -->
-    <section class="section" id="positioning">
-      <h2>9 · Positioning yourself for digital twin and Data+ roles</h2>
-      <p class="lead">Recruiters sort candidates by lane before they read the detail. Choose one lane in your headline, prove it in your portfolio, and use the other two as supporting skills.</p>
+    <section class="section" id="position">
+      <h2 class="section-title"><span class="num">9</span> Position yourself</h2>
+      <p class="lead">Recruiters sort candidates by lane first. Pick one lane for your headline, prove it with a project, and use the other two as support.</p>
+      <div id="laneGrid" class="grid g3"></div>
 
-      <div class="grid g3">
-        <div class="card">
-          <span class="badge op">Lane A</span>
-          <h3 style="margin-top:8px">Mining data engineer</h3>
-          <p class="muted" style="font-size:.9rem">Headline: <i>"Mining engineering graduate (UOW) · building governed lakehouse pipelines for mine data on Databricks"</i></p>
-          <p class="muted" style="font-size:.9rem"><b>Lead with:</b> Project 1 and the certification. Say how you kept the data clean and tested.</p>
+      <div class="grid g2" style="margin-top:22px">
+        <div class="quote-band">
+          <h3 style="color:var(--green-dark);font-size:1rem">Interview story for a digital twin question</h3>
+          <p><i>"I built a twin of a simulated conveyor. Live readings flowed through Databricks into a model that flagged slip before the belt tripped. In my simulated failures it warned with the lead time I set. The next step is testing it on real historian data."</i></p>
+          <p class="muted" style="font-size:.8rem;margin-top:8px">Use your own measured results. Do not claim figures you did not measure.</p>
         </div>
         <div class="card">
-          <span class="badge dev">Lane B</span>
-          <h3 style="margin-top:8px">Operations analytics</h3>
-          <p class="muted" style="font-size:.9rem">Headline: <i>"Mining graduate with predictive maintenance and fleet simulation experience · turns sensor data into tonnes and dollars"</i></p>
-          <p class="muted" style="font-size:.9rem"><b>Lead with:</b> Project 2 or 3, with the cost or tonnes result in the first line.</p>
-        </div>
-        <div class="card">
-          <span class="badge cm">Lane C</span>
-          <h3 style="margin-top:8px">Digital twin and geospatial</h3>
-          <p class="muted" style="font-size:.9rem">Headline: <i>"Digital twin and geospatial engineer (mining) · QGIS, Sentinel-2 and 3D simulation for mine planning and monitoring"</i></p>
-          <p class="muted" style="font-size:.9rem"><b>Lead with:</b> Project 7 and its live demo. Show the loop, not only the view.</p>
+          <h3 style="font-size:1rem">Where to apply first</h3>
+          <ul class="check">
+            <li><a href="companies.html#rio">Rio Tinto</a>, <a href="companies.html#fmg">Fortescue</a>, <a href="companies.html#bhp">BHP</a>: remote operations and autonomy</li>
+            <li><a href="companies.html#nst">Northern Star</a>, <a href="companies.html#newmont">Newmont</a>, <a href="companies.html#evn">Evolution</a>: gold and copper operators</li>
+            <li><a href="companies.html#lynas">Lynas</a>, <a href="companies.html#pls">PLS</a>, <a href="companies.html#iluka">Iluka</a>: processing and critical minerals</li>
+            <li>OEMs, engineering firms and data consultancies supporting mine digitalisation</li>
+          </ul>
         </div>
       </div>
 
       <div class="grid g2" style="margin-top:18px">
         <div class="card">
-          <h3>Interview story for a digital twin question</h3>
-          <p class="muted">Use a simple structure. Situation: one asset and a question it could not answer. Action: the data you connected and the model you built. Result: a number. Loop: the rule that changed the asset's behaviour.</p>
-          <p style="margin:0"><i>"I built a twin of a simulated conveyor. Live readings flowed through Databricks into a model that flagged slip before the belt tripped. The simulated failures were caught with 90% of the warning lead time I set. The next step would be to test it on real PI data."</i></p>
-          <p class="muted" style="font-size:.85rem;margin-top:8px">Replace the numbers with your own results. Do not claim figures you did not measure.</p>
+          <h3 style="color:var(--green-dark);font-size:1rem">Do</h3>
+          <ul class="check">
+            <li>Give every result a number and a unit</li>
+            <li>Show assumptions and what would change the answer</li>
+            <li>Speak site language: tonnes, grade, recovery, availability, utilisation</li>
+          </ul>
         </div>
         <div class="card">
-          <h3>Where to apply first</h3>
-          <ul class="ticks">
-            <li><b>Operators with remote operations and autonomy:</b> <a href="companies.html#rio">Rio Tinto</a>, <a href="companies.html#fmg">Fortescue</a>, <a href="companies.html#bhp">BHP</a>, <a href="companies.html#hancock">Hancock</a></li>
-            <li><b>Gold and copper operators:</b> <a href="companies.html#nst">Northern Star</a>, <a href="companies.html#newmont">Newmont</a>, <a href="companies.html#evn">Evolution</a>, <a href="companies.html#goldfields">Gold Fields</a></li>
-            <li><b>Mineral and lithium processors:</b> <a href="companies.html#lynas">Lynas</a>, <a href="companies.html#pls">PLS</a>, <a href="companies.html#iluka">Iluka</a></li>
-            <li><b>Technology vendors and consultancies</b> that support mine digitalisation (OEMs, engineering firms, data consultancies)</li>
-          </ul>
-        </div>
-      </div>
-
-      <h3 style="margin-top:22px">Do and avoid</h3>
-      <div class="grid g2">
-        <div class="card flat">
-          <h3>Do</h3>
-          <ul class="ticks">
-            <li>State every result with a number and a unit</li>
-            <li>Show the assumptions and say what would change the answer</li>
-            <li>Speak the site's language: tonnes, grade, recovery, availability, utilisation, shift</li>
-            <li>Publish a short write-up for each project, and link it on your CV</li>
-          </ul>
-        </div>
-        <div class="card flat">
-          <h3>Avoid</h3>
-          <ul class="ticks">
-            <li>Calling a dashboard a "digital twin" without a closed loop</li>
+          <h3 style="color:#b91c1c;font-size:1rem">Avoid</h3>
+          <ul class="check cross">
+            <li>Calling a dashboard a digital twin without a closed loop</li>
             <li>Listing tools you have only installed</li>
-            <li>Using confidential data from any past placement or job</li>
-            <li>Buzzwords without an outcome, such as "AI-driven" with no metric</li>
+            <li>Using confidential data from any past job or placement</li>
+            <li>Buzzwords with no measurable outcome</li>
           </ul>
         </div>
       </div>
 
-      <h3 style="margin-top:22px">Start this week</h3>
-      <div class="grid g3">
-        <div class="card"><h3>Day 1</h3><p class="muted" style="margin:0">Sign up for Databricks Free Edition. Upload one CSV from the Clean Energy Regulator or Geoscience Australia.</p></div>
-        <div class="card"><h3>Day 2–3</h3><p class="muted" style="margin:0">Write the bronze load for that CSV in a notebook. Commit it to a new GitHub repo with a README.</p></div>
-        <div class="card"><h3>Day 4–7</h3><p class="muted" style="margin:0">Add silver and gold tables. Build a one-page dashboard. Post the result on LinkedIn with one lesson learned.</p></div>
-      </div>
+      <h3 style="color:var(--green-dark);margin:28px 0 12px">Your first seven days</h3>
+      <div id="sprint" class="sprint"></div>
     </section>
+
   </main>
 
   <script src="assets/js/common.js"></script>
+  <script src="assets/js/careers.js"></script>
 </body>
 </html>

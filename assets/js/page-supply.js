@@ -45,11 +45,11 @@ document.addEventListener("DOMContentLoaded", () => {
       .bindTooltip(p.name, { direction: "top" })
       .addTo(map);
   });
-  LNG.forEach((g) => L.circleMarker([g.lat, g.lng], { radius: 7, color: "#0b1020", fillColor: COMMODITIES.lng.color, fillOpacity: 0.9, weight: 1.5 }).bindPopup(`<b>🔥 ${g.name}</b><br>${g.owners}<br>${g.capacity}`).addTo(map));
+  LNG.forEach((g) => L.circleMarker([g.lat, g.lng], { radius: 7, color: "#1b2a20", fillColor: COMMODITIES.lng.color, fillOpacity: 0.9, weight: 1.5 }).bindPopup(`<b>🔥 ${g.name}</b><br>${g.owners}<br>${g.capacity}`).addTo(map));
   const lg = L.control({ position: "bottomleft" });
   lg.onAdd = () => {
     const d = L.DomUtil.create("div", "legend");
-    d.innerHTML = `<div><span class="ln" style="background:#f97316"></span>BHP rail</div><div><span class="ln" style="background:#ef4444"></span>Rio Tinto (AutoHaul)</div><div><span class="ln" style="background:#38bdf8"></span>Fortescue</div><div><span class="ln" style="background:#facc15"></span>Roy Hill</div><div><span class="ln" style="background:#a855f7"></span>MinRes haul road</div><div><span class="ln" style="background:#cbd5e1"></span>Coal chains (Aurizon/ARTC)</div><div><span class="ln" style="background:#93c5fd"></span>Mount Isa line</div><div><span class="dot" style="background:transparent;border:2px solid #0ea5e9"></span>Port (sized by volume)</div>`;
+    d.innerHTML = `<div><span class="ln" style="background:#f97316"></span>BHP rail</div><div><span class="ln" style="background:#ef4444"></span>Rio Tinto (AutoHaul)</div><div><span class="ln" style="background:#38bdf8"></span>Fortescue</div><div><span class="ln" style="background:#ca8a04"></span>Roy Hill</div><div><span class="ln" style="background:#a855f7"></span>MinRes haul road</div><div><span class="ln" style="background:#64748b"></span>Coal chains (Aurizon/ARTC)</div><div><span class="ln" style="background:#3b82f6"></span>Mount Isa line</div><div><span class="dot" style="background:transparent;border:2px solid #0ea5e9"></span>Port (sized by volume)</div>`;
     return d;
   };
   lg.addTo(map);
@@ -58,7 +58,7 @@ document.addEventListener("DOMContentLoaded", () => {
   // Value chains
   const names = Object.keys(VALUE_CHAINS);
   $("#vcTabs").innerHTML = names.map((n, i) => `<div class="tab ${i ? "" : "active"}" data-n="${n}">${n}</div>`).join("");
-  const tag = { AU: ["#22c55e", "In Australia"], OFF: ["#64748b", "Offshore"], MIX: ["#e8a23b", "Partly in Australia"] };
+  const tag = { AU: ["#22c55e", "In Australia"], OFF: ["#64748b", "Offshore"], MIX: ["#f5b700", "Partly in Australia"] };
   const showVc = (n) => {
     $$("#vcTabs .tab").forEach((t) => t.classList.toggle("active", t.dataset.n === n));
     const steps = VALUE_CHAINS[n];
@@ -90,14 +90,14 @@ document.addEventListener("DOMContentLoaded", () => {
     { n: "LNG (Gladstone) → China", c: "lng", w: 3, p: [...east, [26, 126], [31, 123], hubs.Shanghai] },
   ];
   lanes.forEach((l) => L.polyline(l.p, { color: COMMODITIES[l.c].color, weight: l.w, opacity: 0.75, smoothFactor: 2 }).bindTooltip(l.n, { sticky: true }).addTo(sea));
-  Object.entries(hubs).forEach(([n, ll]) => L.circleMarker(ll, { radius: 6, color: "#fff", weight: 2, fillColor: "#0b1020", fillOpacity: 1 }).bindTooltip(n === "Shanghai" ? "Shanghai / Ningbo" : n, { permanent: true, direction: "right", className: "" }).addTo(sea));
+  Object.entries(hubs).forEach(([n, ll]) => L.circleMarker(ll, { radius: 6, color: "#fff", weight: 2, fillColor: "#1b2a20", fillOpacity: 1 }).bindTooltip(n === "Shanghai" ? "Shanghai / Ningbo" : n, { permanent: true, direction: "right", className: "" }).addTo(sea));
   PORTS.filter((p) => ["Port Hedland", "Dampier", "Newcastle", "Hay Point & Dalrymple Bay", "Gladstone"].includes(p.name))
     .forEach((p) => L.circleMarker([p.lat, p.lng], { radius: 6, color: "#0ea5e9", weight: 2, fillColor: "#0ea5e9", fillOpacity: 0.6 }).bindTooltip(p.name).addTo(sea));
   sea.fitBounds([[-35, 80], [40, 150]]);
 
   // Destinations
   $("#dest").innerHTML = Object.entries(DESTINATIONS).map(([c, rows]) => `<div style="margin:10px 0"><div style="font-weight:600;margin-bottom:6px">${c}</div>
-    <div class="stack">${rows.map(([n, p, col]) => `<div style="width:${p}%;background:${col};color:${["#f8fafc", "#facc15"].includes(col) ? "#0b1020" : "#fff"}" title="${n} ${p}%">${p >= 6 ? `${n} ${p}%` : ""}</div>`).join("")}</div></div>`).join("");
+    <div class="stack">${rows.map(([n, p, col]) => `<div style="width:${p}%;background:${col};color:${["#be123c", "#ca8a04"].includes(col) ? "#1b2a20" : "#fff"}" title="${n} ${p}%">${p >= 6 ? `${n} ${p}%` : ""}</div>`).join("")}</div></div>`).join("");
 
   $("#suppliers").innerHTML = SUPPLIERS.map(([ic, t, d]) => `<div class="card"><div style="font-size:1.5rem">${ic}</div><h3>${t}</h3><p class="muted" style="margin:0;font-size:.88rem">${d}</p></div>`).join("");
 

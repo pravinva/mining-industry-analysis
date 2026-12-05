@@ -31,10 +31,10 @@ document.addEventListener("DOMContentLoaded", () => {
   const mix = {};
   MINES.forEach((m) => (mix[methodOf(m)] = (mix[methodOf(m)] || 0) + 1));
   const mixE = Object.entries(mix).sort((a, b) => b[1] - a[1]);
-  const pal = ["#e8a23b", "#f97316", "#ef4444", "#a855f7", "#3b82f6", "#14b8a6", "#22c55e", "#94a3b8", "#fde68a"];
+  const pal = ["#f5b700", "#f97316", "#ef4444", "#a855f7", "#3b82f6", "#14b8a6", "#22c55e", "#94a3b8", "#a16207"];
   new Chart($("#cTypes"), {
     type: "doughnut",
-    data: { labels: mixE.map(([k]) => k), datasets: [{ data: mixE.map(([, v]) => v), backgroundColor: pal, borderColor: "#0b1020" }] },
+    data: { labels: mixE.map(([k]) => k), datasets: [{ data: mixE.map(([, v]) => v), backgroundColor: pal, borderColor: "#ffffff" }] },
     options: { maintainAspectRatio: false, plugins: { legend: { position: "right" } } },
   });
 
@@ -46,7 +46,7 @@ document.addEventListener("DOMContentLoaded", () => {
     data: {
       labels: keys.map((k) => COMMODITIES[k].label.split(" ")[0]),
       datasets: [
-        { label: "Surface", data: keys.map((k) => MINES.filter((m) => m.commodity === k && !isUnder(m) && !isBoth(m)).length), backgroundColor: "#e8a23b" },
+        { label: "Surface", data: keys.map((k) => MINES.filter((m) => m.commodity === k && !isUnder(m) && !isBoth(m)).length), backgroundColor: "#f5b700" },
         { label: "Both", data: keys.map((k) => MINES.filter((m) => m.commodity === k && isBoth(m)).length), backgroundColor: "#a855f7" },
         { label: "Underground", data: keys.map((k) => MINES.filter((m) => m.commodity === k && isUnder(m)).length), backgroundColor: "#3b82f6" },
       ],
@@ -60,7 +60,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const co = companyById(r.company);
     r.targets.forEach((t) => {
       L.polyline([[r.lat, r.lng], t], { color: co.color, weight: 2, opacity: 0.75, dashArray: "6 6" }).addTo(map);
-      L.circleMarker(t, { radius: 6, color: "#0b1020", fillColor: co.color, fillOpacity: 0.95, weight: 1.5 }).addTo(map);
+      L.circleMarker(t, { radius: 6, color: "#1b2a20", fillColor: co.color, fillOpacity: 0.95, weight: 1.5 }).addTo(map);
     });
     L.marker([r.lat, r.lng], { icon: L.divIcon({ className: "", html: '<div class="roc-icon"></div>', iconSize: [18, 18] }) }).bindPopup(`<b>${r.name}</b><br>${r.note}`).addTo(map);
   });

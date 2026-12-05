@@ -31,7 +31,7 @@ document.addEventListener("DOMContentLoaded", () => {
     L.polyline(r.path, { color: r.color, weight: 3, opacity: 0.85, dashArray: r.dash || null }).bindTooltip(r.name, { sticky: true }).addTo(railLayer);
   });
   LNG.forEach((g) => {
-    L.circleMarker([g.lat, g.lng], { radius: 8, color: "#0b1020", weight: 1.5, fillColor: COMMODITIES.lng.color, fillOpacity: 0.9 })
+    L.circleMarker([g.lat, g.lng], { radius: 8, color: "#1b2a20", weight: 1.5, fillColor: COMMODITIES.lng.color, fillOpacity: 0.9 })
       .bindPopup(`<b>🔥 ${g.name}</b><br><span class="muted">Owners:</span> ${g.owners}<br><span class="muted">Capacity:</span> ${g.capacity}<br>${g.note}`)
       .addTo(lngLayer);
   });
@@ -148,13 +148,13 @@ document.addEventListener("DOMContentLoaded", () => {
   const cc = Object.entries(byCount((m) => m.commodity)).sort((a, b) => b[1] - a[1]);
   new Chart($("#cCommodity"), {
     type: "doughnut",
-    data: { labels: cc.map(([k]) => COMMODITIES[k].label), datasets: [{ data: cc.map(([, v]) => v), backgroundColor: cc.map(([k]) => COMMODITIES[k].color), borderColor: "#0b1020" }] },
+    data: { labels: cc.map(([k]) => COMMODITIES[k].label), datasets: [{ data: cc.map(([, v]) => v), backgroundColor: cc.map(([k]) => COMMODITIES[k].color), borderColor: "#ffffff" }] },
     options: { maintainAspectRatio: false, plugins: { legend: { position: "right", labels: { font: { size: 10 } } } } },
   });
   const sc = Object.entries(byCount((m) => m.state)).sort((a, b) => b[1] - a[1]);
   new Chart($("#cState"), {
     type: "bar",
-    data: { labels: sc.map(([k]) => k), datasets: [{ data: sc.map(([, v]) => v), backgroundColor: "#e8a23b", borderRadius: 6 }] },
+    data: { labels: sc.map(([k]) => k), datasets: [{ data: sc.map(([, v]) => v), backgroundColor: "#f5b700", borderRadius: 6 }] },
     options: { maintainAspectRatio: false, plugins: { legend: { display: false } } },
   });
   const coc = Object.entries(byCount((m) => m.company)).filter(([k]) => k !== "other").sort((a, b) => b[1] - a[1]);
