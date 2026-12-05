@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Global Presence · Australian Mining Industry Analysis</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <link rel="stylesheet" href="assets/css/styles.css" />
+</head>
+<body>
+  <main>
+    <div class="page-head">
+      <div class="eyebrow">Global presence</div>
+      <h1>Australia in the world's mining map</h1>
+      <p>Australian-headquartered miners operate across the Americas, Africa and Asia, while Japanese trading houses, Chinese steelmakers, Korean and Taiwanese mills, and US and European majors own large stakes in Australian mines. Toggle between the two views.</p>
+    </div>
+
+    <div class="tabs" id="viewTabs">
+      <div class="tab active" data-v="out">Outbound: where operators of Australian mines work globally</div>
+      <div class="tab" data-v="in">Inbound: who owns stakes in Australian mines</div>
+    </div>
+    <div class="chips" id="coChips" style="margin-bottom:10px"></div>
+    <div class="map-box tall" id="worldMap"></div>
+    <div class="note" id="viewNote"></div>
+
+    <div class="section grid g2">
+      <div class="card">
+        <h3>Australia's share of world mine production</h3>
+        <div id="share"></div>
+        <div class="note">Approximate shares and global rank by mine production (USGS Mineral Commodity Summaries, latest year), rounded. Australia is also the largest exporter of metallurgical coal and one of the top two LNG exporters, and holds about 28% of the world's identified uranium resources.</div>
+      </div>
+      <div class="card">
+        <h3>Global footprint by company</h3>
+        <div class="tbl-wrap" style="max-height:560px"><table class="tbl" id="footprint"></table></div>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>Foreign investors in Australian mining</h2>
+      <div class="tbl-wrap"><table class="tbl" id="investors"></table></div>
+    </div>
+  </main>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="assets/js/data-mines.js"></script>
+  <script src="assets/js/data-companies.js"></script>
+  <script src="assets/js/data-insights.js"></script>
+  <script src="assets/js/common.js"></script>
+  <script src="assets/js/page-global.js"></script>
+</body>
+</html>

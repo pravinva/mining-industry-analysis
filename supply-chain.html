@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Supply Chain · Australian Mining Industry Analysis</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <link rel="stylesheet" href="assets/css/styles.css" />
+</head>
+<body>
+  <main>
+    <div class="page-head">
+      <div class="eyebrow">Supply chain</div>
+      <h1>From pit to port to customer</h1>
+      <p>Australian mining is a logistics business. Heavy-haul railways, a handful of mega-ports and Asian steel mills, power utilities and battery makers define the outbound chain. The inbound chain is diesel, explosives, tyres, OEM parts, contractors and a FIFO workforce.</p>
+    </div>
+
+    <div class="section">
+      <h2>Rail corridors &amp; export ports</h2>
+      <p class="lead">Ports are sized by approximate annual throughput. Hover a rail line or click a port for details.</p>
+      <div class="map-box tall" id="scMap"></div>
+    </div>
+
+    <div class="section">
+      <h2>End-to-end chain: Pilbara iron ore</h2>
+      <div class="card">
+        <div class="lanes">
+          <div class="lane"><div class="lbl">Inbound<small class="muted">inputs to the mine</small></div>
+            <div class="flow" style="padding:0">
+              <div class="step"><div class="ic">⛽</div><div class="t">Diesel</div><div class="d">Imported fuel via Port Hedland & Dampier terminals</div></div><div style="width:8px"></div>
+              <div class="step"><div class="ic">💥</div><div class="t">Explosives</div><div class="d">Ammonium nitrate: Orica, Dyno Nobel, Yara Pilbara</div></div><div style="width:8px"></div>
+              <div class="step"><div class="ic">🛞</div><div class="t">Tyres & parts</div><div class="d">Bridgestone, Michelin; OEM dealers WesTrac, Komatsu</div></div><div style="width:8px"></div>
+              <div class="step"><div class="ic">✈️</div><div class="t">People</div><div class="d">FIFO charters from Perth; camps run by Civeo, Sodexo, ESS</div></div>
+            </div></div>
+          <div class="lane"><div class="lbl">Mine<small class="muted">Pilbara</small></div>
+            <div class="flow" style="padding:0">
+              <div class="step"><div class="ic">🔍</div><div class="t">Exploration & planning</div><div class="d">Drilling, resource models</div></div><div class="arrow"></div>
+              <div class="step"><div class="ic">💥</div><div class="t">Drill & blast</div><div class="d">Autonomous drills</div></div><div class="arrow"></div>
+              <div class="step"><div class="ic">🚚</div><div class="t">Load & haul</div><div class="d">Autonomous trucks</div></div><div class="arrow"></div>
+              <div class="step"><div class="ic">🪨</div><div class="t">Crush, screen, blend</div><div class="d">Lump & fines products</div></div>
+            </div></div>
+          <div class="lane"><div class="lbl">Logistics<small class="muted">rail · port · sea</small></div>
+            <div class="flow" style="padding:0">
+              <div class="step"><div class="ic">🚂</div><div class="t">Heavy-haul rail</div><div class="d">~2.4–2.8 km trains, ~30 kt each</div></div><div class="arrow"></div>
+              <div class="step"><div class="ic">🏗️</div><div class="t">Car dumpers & stockyards</div><div class="d">Blending to spec</div></div><div class="arrow"></div>
+              <div class="step"><div class="ic">⚓</div><div class="t">Ship loaders</div><div class="d">Port Hedland, Dampier, Cape Lambert</div></div><div class="arrow"></div>
+              <div class="step"><div class="ic">🚢</div><div class="t">Capesize voyage</div><div class="d">~10–12 days to Qingdao</div></div>
+            </div></div>
+          <div class="lane"><div class="lbl">Customer<small class="muted">downstream</small></div>
+            <div class="flow" style="padding:0">
+              <div class="step"><div class="ic">🏭</div><div class="t">Blast furnace / DRI</div><div class="d">China, Japan, Korea, Taiwan</div></div><div class="arrow"></div>
+              <div class="step"><div class="ic">🔩</div><div class="t">Steel</div><div class="d">Construction, autos, machinery</div></div><div class="arrow"></div>
+              <div class="step"><div class="ic">🌱</div><div class="t">Green iron (emerging)</div><div class="d">Magnetite + H₂ DRI in Australia</div></div>
+            </div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>Commodity value chains: where value is captured</h2>
+      <p class="lead">Most Australian commodities are exported as ore or concentrate, so the higher-value refining often happens offshore. Pick a commodity.</p>
+      <div class="tabs" id="vcTabs"></div>
+      <div class="card" id="vcBody"></div>
+    </div>
+
+    <div class="section">
+      <h2>Seaborne export lanes</h2>
+      <p class="lead">Schematic shipping routes from Australian ports to major import hubs. Line weight reflects relative volume.</p>
+      <div class="map-box tall" id="seaMap"></div>
+    </div>
+
+    <div class="section">
+      <h2>Export destinations by commodity</h2>
+      <div class="card" id="dest"></div>
+      <div class="note">Approximate shares of export value or volume in recent years (DFAT, OCE and trade data). Rounded.</div>
+    </div>
+
+    <div class="section">
+      <h2>Inbound suppliers &amp; services (METS)</h2>
+      <div class="grid g4" id="suppliers"></div>
+    </div>
+
+    <div class="section">
+      <h2>Supply chain risks</h2>
+      <div class="tbl-wrap"><table class="tbl" id="risks"></table></div>
+    </div>
+  </main>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="assets/js/data-mines.js"></script>
+  <script src="assets/js/data-companies.js"></script>
+  <script src="assets/js/data-insights.js"></script>
+  <script src="assets/js/common.js"></script>
+  <script src="assets/js/page-supply.js"></script>
+</body>
+</html>

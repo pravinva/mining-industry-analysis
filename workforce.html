@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Workforce &amp; Hiring · Australian Mining Industry Analysis</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <link rel="stylesheet" href="assets/css/styles.css" />
+</head>
+<body>
+  <main>
+    <div class="page-head">
+      <div class="eyebrow">Workforce · Roles · Hiring outlook</div>
+      <h1>Who works in Australian mining, and who will be hired next</h1>
+      <p>Mining directly employs roughly 290,000 people, about 2% of Australia's workforce, and supports several times more through contractors and METS suppliers. Automation is changing the mix from operators toward technicians, controllers and engineers, and mining engineers are among the hardest roles to fill.</p>
+    </div>
+
+    <div class="kpis">
+      <div class="kpi"><div class="v accent">~290k</div><div class="l">Direct mining employment (ABS Labour Force)</div></div>
+      <div class="kpi"><div class="v">~48%</div><div class="l">Of mining jobs located in WA</div></div>
+      <div class="kpi"><div class="v">~A$150k+</div><div class="l">Average full-time mining earnings, highest of any industry</div></div>
+      <div class="kpi"><div class="v">~60%+</div><div class="l">Fall in mining engineering enrolments since the 2014 peak</div></div>
+      <div class="kpi"><div class="v">~20%</div><div class="l">Share of the mining workforce who are women (rising)</div></div>
+    </div>
+
+    <div class="section grid g2">
+      <div class="card">
+        <h3>Mining employment by state</h3>
+        <div class="map-box" id="stateMap" style="height:420px"></div>
+        <div class="note">Bubble size is proportional to approximate direct mining employment (thousands).</div>
+      </div>
+      <div class="card">
+        <h3>State breakdown</h3>
+        <div id="stateBars"></div>
+        <h3 style="margin-top:18px">Work patterns</h3>
+        <div class="stack" style="margin:8px 0">
+          <div style="width:45%;background:#e8a23b">FIFO ~45%</div>
+          <div style="width:15%;background:#f97316">DIDO</div>
+          <div style="width:40%;background:#3b82f6;color:#fff">Residential ~40%</div>
+        </div>
+        <p class="muted" style="font-size:.85rem">Fly-in fly-out dominates remote WA (Pilbara and Goldfields) and the Bowen Basin. Common rosters are 2:1, 8:6 and 14:7. Remote operations centres move some roles to Perth and Brisbane on residential rosters.</p>
+      </div>
+    </div>
+
+    <div class="section grid g2">
+      <div class="card">
+        <h3>Occupation mix in mining</h3>
+        <div class="chart-box"><canvas id="cRoles"></canvas></div>
+        <div class="note">Approximate shares by ANZSCO major group, based on ABS Census data for the Mining industry.</div>
+      </div>
+      <div class="card">
+        <h3>Employees by company size (headline workforce)</h3>
+        <div class="chart-box"><canvas id="cCos"></canvas></div>
+        <div class="note">Global headline workforce as reported. Definitions vary; some include contractors. Log scale.</div>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>Hiring outlook 2025–2030</h2>
+      <p class="lead">An indicative demand index (2025 = 100) for key role families. It combines Jobs and Skills Australia occupation projections, industry commentary from the Minerals Council and the Australian Resources &amp; Energy Employer Association, and automation adoption trends.</p>
+      <div class="card"><div class="chart-box lg"><canvas id="cForecast"></canvas></div>
+        <div class="note">This is an indicative scenario, not an official forecast. Use it to compare direction and relative pace across roles.</div></div>
+    </div>
+
+    <div class="section">
+      <h2>Spotlight: the mining engineer shortage</h2>
+      <div class="grid g3">
+        <div class="card"><h3>📉 Pipeline</h3><p>University mining engineering enrolments fell sharply after the 2012–14 boom, driven by cyclical lay-offs and the sector's image. Several universities consolidated programs, for example through the Mining Education Australia partnership.</p></div>
+        <div class="card"><h3>📈 Demand</h3><p>New underground caving projects (Carrapateena, Cadia, Northparkes), the gold-price expansion wave, critical-minerals developments and mine closure planning all need mine planners, geotechnical and ventilation engineers.</p></div>
+        <div class="card"><h3>🧩 Responses</h3><p>Graduate programs and cadetships, scholarships, migration (mining engineers are on skilled-occupation lists), remote planning teams, and upskilling data and automation engineers into mine planning.</p></div>
+      </div>
+      <div class="card section" style="margin-top:18px">
+        <h3>Engineering talent flow</h3>
+        <div class="flow">
+          <div class="step"><div class="ic">🎓</div><div class="t">High school STEM</div><div class="d">Perception of mining is a barrier</div></div><div class="arrow"></div>
+          <div class="step"><div class="ic">🏛️</div><div class="t">University</div><div class="d">UNSW, Curtin WASM, UQ, Adelaide, Federation</div></div><div class="arrow"></div>
+          <div class="step"><div class="ic">🦺</div><div class="t">Graduate program</div><div class="d">2-year rotations, FIFO</div></div><div class="arrow"></div>
+          <div class="step"><div class="ic">📐</div><div class="t">Mine planner</div><div class="d">Short, medium & long term</div></div><div class="arrow"></div>
+          <div class="step"><div class="ic">⛑️</div><div class="t">Statutory roles</div><div class="d">Quarry / Mine Manager certificates</div></div><div class="arrow"></div>
+          <div class="step"><div class="ic">🏢</div><div class="t">Leadership</div><div class="d">GM operations, technical services</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>Roles in demand</h2>
+      <div class="chips" id="roleChips" style="margin-bottom:10px"></div>
+      <div class="tbl-wrap"><table class="tbl" id="roleTable"></table></div>
+      <div class="note">Pay ranges are indicative total-package bands from public salary guides; FIFO roles typically include allowances.</div>
+    </div>
+
+    <div class="section">
+      <h2>What's driving hiring</h2>
+      <div class="grid g3" id="drivers"></div>
+    </div>
+
+    <div class="section">
+      <h2>How automation changes the workforce</h2>
+      <div class="grid g2">
+        <div class="card flat">
+          <h3>Before: conventional open pit</h3>
+          <div class="stack" style="height:34px">
+            <div style="width:45%;background:#94a3b8">Operators 45%</div><div style="width:30%;background:#f97316">Maintenance 30%</div><div style="width:15%;background:#3b82f6;color:#fff">Technical 15%</div><div style="width:10%;background:#a855f7;color:#fff">Other</div>
+          </div>
+        </div>
+        <div class="card flat">
+          <h3>After: autonomous open pit (illustrative)</h3>
+          <div class="stack" style="height:34px">
+            <div style="width:22%;background:#94a3b8">Operators 22%</div><div style="width:33%;background:#f97316">Maintenance 33%</div><div style="width:15%;background:#3b82f6;color:#fff">Technical</div><div style="width:20%;background:#e8a23b">Remote ops & data 20%</div><div style="width:10%;background:#a855f7;color:#fff">Other</div>
+          </div>
+        </div>
+      </div>
+      <div class="note">Illustrative only. Autonomous haulage typically lifts truck productivity by 15–30% and removes most in-cab driver roles, while adding controllers, autonomy technicians and network engineers.</div>
+    </div>
+  </main>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="assets/js/data-mines.js"></script>
+  <script src="assets/js/data-companies.js"></script>
+  <script src="assets/js/data-insights.js"></script>
+  <script src="assets/js/common.js"></script>
+  <script src="assets/js/page-workforce.js"></script>
+</body>
+</html>

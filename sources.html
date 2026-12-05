@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Sources &amp; Method · Australian Mining Industry Analysis</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/styles.css" />
+</head>
+<body>
+  <main>
+    <div class="page-head">
+      <div class="eyebrow">Sources &amp; method</div>
+      <h1>Where the data comes from</h1>
+      <p>This is an analytical overview compiled from public sources. Site coordinates are approximate, and financial, production and workforce figures are rounded headline values from the latest available reports at the time of compilation. Verify against the primary sources below before using any figure externally.</p>
+    </div>
+
+    <div class="grid g2">
+      <div class="card">
+        <h3>Geospatial &amp; mine data</h3>
+        <ul class="ticks">
+          <li><a href="https://www.ga.gov.au/" target="_blank" rel="noopener">Geoscience Australia</a>: Australian Operating Mines map and Australia's Identified Mineral Resources</li>
+          <li><a href="https://portal.ga.gov.au/" target="_blank" rel="noopener">GA Portal</a>: mineral occurrences and infrastructure layers</li>
+          <li>State geological surveys: GSWA (MINEDEX), GSQ, Geological Survey of NSW, SARIG (SA)</li>
+          <li>Company asset pages and investor presentations</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Economics &amp; trade</h3>
+        <ul class="ticks">
+          <li><a href="https://www.industry.gov.au/publications/resources-and-energy-quarterly" target="_blank" rel="noopener">Office of the Chief Economist: Resources and Energy Quarterly</a></li>
+          <li><a href="https://www.dfat.gov.au/trade/trade-and-investment-data-information-and-publications" target="_blank" rel="noopener">DFAT trade statistics</a></li>
+          <li><a href="https://pubs.usgs.gov/periodicals/mcs2025/" target="_blank" rel="noopener">USGS Mineral Commodity Summaries</a> for world production shares</li>
+          <li>Pilbara Ports, North Queensland Bulk Ports and Port of Newcastle throughput reports</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Workforce</h3>
+        <ul class="ticks">
+          <li><a href="https://www.abs.gov.au/statistics/labour/employment-and-unemployment/labour-force-australia-detailed" target="_blank" rel="noopener">ABS Labour Force, Australia, Detailed</a> (employment by industry and state)</li>
+          <li>ABS Census 2021: occupation by industry (Mining)</li>
+          <li><a href="https://www.jobsandskills.gov.au/" target="_blank" rel="noopener">Jobs and Skills Australia</a>: employment projections and Occupation Shortage List</li>
+          <li>Minerals Council of Australia and AREEA workforce reports</li>
+          <li>Recruiter salary guides (Hays, Robert Walters, Michael Page)</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Companies</h3>
+        <ul class="ticks">
+          <li>Annual reports and sustainability reports: BHP, Rio Tinto, Fortescue, South32, Glencore, Newmont, Northern Star, Evolution, MinRes, PLS, Lynas, Alcoa, Whitehaven, Gold Fields, Yancoal, Iluka</li>
+          <li>OEM case studies: Caterpillar, Komatsu, Liebherr, Sandvik, Epiroc, Wabtec</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="section card">
+      <h3>Method notes</h3>
+      <ul class="ticks">
+        <li><b>Mine selection:</b> the map covers major producing and strategically significant operations and projects per commodity. It is not an exhaustive register; Geoscience Australia lists 350+ operating mines.</li>
+        <li><b>Coordinates:</b> approximate to about 1–10 km. Rail alignments are simplified schematics.</li>
+        <li><b>Workforce:</b> company figures are headline numbers as reported and mix "employees" with "employees and contractors". Use them for scale, not precise comparison.</li>
+        <li><b>Hiring outlook:</b> an indicative index that synthesises official projections, industry commentary and automation trends. It is not an official forecast.</li>
+        <li><b>Recent events:</b> ownership changes, closures and suspensions move quickly (e.g. Nickel West suspension, Mount Isa copper closure, Anglo coal divestment, Gold Fields–Gold Road and Northern Star–De Grey deals). Check current status before relying on it.</li>
+      </ul>
+    </div>
+
+    <div class="section card">
+      <h3>Extending the data</h3>
+      <p>All data lives in plain JavaScript files under <code>assets/js/</code>: <code>data-mines.js</code> (mines, LNG, ports, rail, operations centres), <code>data-companies.js</code> (company profiles) and <code>data-insights.js</code> (workforce, exports, equipment). Add a mine by appending an object with <code>lat</code>, <code>lng</code>, <code>commodity</code> and <code>company</code>, and it appears on every map and chart automatically.</p>
+    </div>
+  </main>
+  <script src="assets/js/data-mines.js"></script>
+  <script src="assets/js/data-companies.js"></script>
+  <script src="assets/js/common.js"></script>
+</body>
+</html>

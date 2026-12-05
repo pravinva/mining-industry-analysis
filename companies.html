@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Companies · Australian Mining Industry Analysis</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <link rel="stylesheet" href="assets/css/styles.css" />
+</head>
+<body>
+  <main>
+    <div class="page-head">
+      <div class="eyebrow">Company deep dives</div>
+      <h1>Who mines Australia</h1>
+      <p>Profiles of the major operators: their Australian assets, the technology and equipment they run, how product moves from pit to customer, and where else in the world they operate. Pick a company to open its profile.</p>
+    </div>
+
+    <div class="co-grid" id="coGrid"></div>
+
+    <div class="section card" id="profile"></div>
+
+    <div class="section">
+      <h2>Commodity exposure matrix</h2>
+      <p class="lead">Which commodities each operator produces in Australia (● primary / ○ secondary or by-product).</p>
+      <div class="tbl-wrap"><table class="tbl" id="matrix"></table></div>
+    </div>
+
+    <div class="section grid g2">
+      <div class="card"><h3>Headline workforce by company</h3><div class="chart-box lg"><canvas id="cWork"></canvas></div>
+        <div class="note">Headline figures as reported; some include contractors and global staff. Log scale.</div></div>
+      <div class="card"><h3>Company size bands</h3>
+        <div id="bands"></div>
+        <div class="note">Majors run integrated mine-rail-port systems and in-house technology; mid-tiers rely more on mining contractors (Thiess, Macmahon, Perenti, NRW) and OEM partnerships.</div>
+      </div>
+    </div>
+  </main>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="assets/js/data-mines.js"></script>
+  <script src="assets/js/data-companies.js"></script>
+  <script src="assets/js/common.js"></script>
+  <script src="assets/js/page-companies.js"></script>
+</body>
+</html>

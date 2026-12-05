@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Australian Mining Industry Analysis · Interactive Map</title>
+  <meta name="description" content="Interactive map of Australia's major mines, operators, commodities, supply chains and workforce." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <link rel="stylesheet" href="assets/css/styles.css" />
+</head>
+<body>
+  <main>
+    <div class="page-head">
+      <div class="eyebrow">Australian Mining Industry · Overview</div>
+      <h1>Where Australia's minerals and energy resources come from</h1>
+      <p>Explore the major mines, their operators and the commodities they produce. Filter by commodity, company, state or status, and switch on the ports, rail corridors and LNG plants that connect the pits to global markets.</p>
+    </div>
+
+    <div class="kpis" id="kpis"></div>
+
+    <div class="section">
+      <div class="explorer">
+        <aside class="side">
+          <input type="search" id="q" placeholder="Search mine, company, owner…" />
+          <label class="field">Commodity</label>
+          <div class="chips" id="commodityChips"></div>
+          <div class="pill-row" style="margin-top:6px">
+            <button class="btn" id="allOn">All</button><button class="btn" id="allOff">None</button>
+          </div>
+          <label class="field">Operator</label>
+          <select id="company"><option value="">All operators</option></select>
+          <label class="field">State / Territory</label>
+          <select id="state"><option value="">All states</option></select>
+          <label class="field">Status</label>
+          <select id="status">
+            <option value="">Any status</option>
+            <option value="op">Operating</option>
+            <option value="dev">Development / ramp-up</option>
+            <option value="cm">Suspended / care & maintenance / winding down</option>
+            <option value="closed">Closed / closing</option>
+          </select>
+          <label class="field">Mine type</label>
+          <select id="mtype">
+            <option value="">Any method</option>
+            <option value="open">Open pit / open cut</option>
+            <option value="under">Underground</option>
+            <option value="strip">Strip mining</option>
+            <option value="isr">In-situ recovery</option>
+            <option value="dredge">Dredge / dry mining</option>
+          </select>
+          <label class="field"><span id="count"></span></label>
+          <div class="mine-list" id="list"></div>
+        </aside>
+        <div class="map" id="map"></div>
+        <aside class="detail" id="detail">
+          <div class="eyebrow">Selected site</div>
+          <p class="muted">Click a mine on the map or in the list to see the operator, ownership, mining method, scale and links to the company deep-dive.</p>
+          <div class="note">Hollow, dashed markers are suspended, closed or closing sites.</div>
+        </aside>
+      </div>
+    </div>
+
+    <div class="section grid g3">
+      <div class="card"><h3>Mapped sites by commodity</h3><div class="chart-box"><canvas id="cCommodity"></canvas></div></div>
+      <div class="card"><h3>Mapped sites by state</h3><div class="chart-box"><canvas id="cState"></canvas></div></div>
+      <div class="card"><h3>Mapped sites by operator</h3><div class="chart-box"><canvas id="cCompany"></canvas></div></div>
+    </div>
+
+    <div class="section">
+      <h2>Resources &amp; energy export earnings</h2>
+      <p class="lead">Australia's resources and energy exports were worth roughly A$385 billion in 2024–25. Iron ore alone is around 30% of that, and gold has surged with record prices.</p>
+      <div class="card"><div class="chart-box"><canvas id="cExports"></canvas></div>
+        <div class="note">Approximate FY2024–25 values (A$ billion), rounded from the Office of the Chief Economist's Resources and Energy Quarterly.</div></div>
+    </div>
+
+    <div class="section">
+      <h2>Go deeper</h2>
+      <div class="grid g3 cta-cards">
+        <a class="card" href="companies.html"><div class="ic">🏢</div><h3>Company deep dives</h3><p class="muted">BHP, Rio Tinto, Fortescue, Hancock, Glencore, Newmont, Northern Star, Lynas and more: assets, technology, equipment, supply chain and footprint.</p></a>
+        <a class="card" href="operations.html"><div class="ic">⚙️</div><h3>Mine types, technology &amp; equipment</h3><p class="muted">Open pit vs block cave vs ISR diagrams, autonomy timeline, remote operations centres and the equipment fleet.</p></a>
+        <a class="card" href="workforce.html"><div class="ic">👷</div><h3>Workforce &amp; hiring outlook</h3><p class="muted">Employment by state and company, role mix, mining engineer shortage and a 2025–2030 hiring outlook.</p></a>
+        <a class="card" href="supply-chain.html"><div class="ic">🚂</div><h3>Supply chain</h3><p class="muted">Pit-to-port rail and ports, commodity value chains, inbound suppliers and export destinations.</p></a>
+        <a class="card" href="global.html"><div class="ic">🌏</div><h3>Global presence</h3><p class="muted">Where Australian-based miners operate worldwide and Australia's share of world production.</p></a>
+        <a class="card" href="sources.html"><div class="ic">📚</div><h3>Sources &amp; method</h3><p class="muted">Where the data came from and how to verify it.</p></a>
+      </div>
+    </div>
+  </main>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="assets/js/data-mines.js"></script>
+  <script src="assets/js/data-companies.js"></script>
+  <script src="assets/js/data-insights.js"></script>
+  <script src="assets/js/common.js"></script>
+  <script src="assets/js/page-map.js"></script>
+</body>
+</html>

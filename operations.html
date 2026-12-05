@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Mines, Technology &amp; Equipment · Australian Mining Industry Analysis</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <link rel="stylesheet" href="assets/css/styles.css" />
+</head>
+<body>
+  <main>
+    <div class="page-head">
+      <div class="eyebrow">Nature of mines · Technology · Equipment</div>
+      <h1>How Australian mines work</h1>
+      <p>Australia runs some of the most automated mines on Earth. This page covers the main mining methods with schematic diagrams, the technology stack behind remote and autonomous operations, and the equipment that moves billions of tonnes a year.</p>
+    </div>
+
+    <div class="section">
+      <h2>Mining methods</h2>
+      <p class="lead">The method depends on orebody depth, geometry and grade. Pick a method to see a schematic cross-section and where it is used.</p>
+      <div class="tabs" id="typeTabs"></div>
+      <div class="grid g2">
+        <div><div class="diagram" id="typeDiagram"></div><div class="diagram-cap">Schematic, not to scale.</div></div>
+        <div class="card flat" id="typeText"></div>
+      </div>
+    </div>
+
+    <div class="section grid g2">
+      <div class="card">
+        <h3>Mining method mix across mapped sites</h3>
+        <div class="chart-box"><canvas id="cTypes"></canvas></div>
+      </div>
+      <div class="card">
+        <h3>Surface vs underground by commodity</h3>
+        <div class="chart-box"><canvas id="cSurfUnder"></canvas></div>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>Remote operations: running the Pilbara from Perth</h2>
+      <p class="lead">The big four iron ore producers control autonomous trucks, drills, trains and port operations from operations centres in Perth, more than 1,000 km in a straight line (around 1,500 km by road) from the mines.</p>
+      <div class="grid g2">
+        <div class="map-box tall" id="rocMap"></div>
+        <div class="card flat" id="rocList"></div>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>The autonomous mine technology stack</h2>
+      <p class="lead">From sensors on the machines to decisions in the operations centre.</p>
+      <div class="lanes" id="stack"></div>
+    </div>
+
+    <div class="section grid g2">
+      <div class="card">
+        <h3>Autonomy &amp; automation timeline</h3>
+        <div class="timeline" id="timeline"></div>
+      </div>
+      <div class="card">
+        <h3>Decarbonisation technologies being deployed</h3>
+        <ul class="clean">
+          <li><b>Battery-electric haul trucks:</b> Fortescue with Liebherr; BHP and Rio with Caterpillar and Komatsu. Fleet-scale validation from 2025–27.</li>
+          <li><b>Trolley-assist and dynamic charging:</b> overhead lines on haul ramps to cut diesel use on loaded uphill hauls.</li>
+          <li><b>Electric excavators and drills:</b> cable-powered Liebherr R 9400 E and electric Pit Vipers.</li>
+          <li><b>Renewable microgrids:</b> Agnew (wind, solar and battery), Kathleen Valley, Pilbara Energy Connect (Fortescue), plus Rio's and BHP's Pilbara solar.</li>
+          <li><b>Regenerative rail:</b> Fortescue Infinity Train; battery-electric locomotives (Wabtec FLXdrive trials).</li>
+          <li><b>Low-carbon processing:</b> electric calcination (PLS/Calix), MVR in alumina refining (Alcoa), ELYSIS inert anodes, green iron from Iron Bridge magnetite.</li>
+          <li><b>Carbon capture:</b> Gorgon CO₂ injection; methane abatement at underground coal mines.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>Equipment catalogue</h2>
+      <p class="lead">The machines that dominate Australian mine sites, and who builds and supports them.</p>
+      <div class="chips" id="eqChips" style="margin-bottom:10px"></div>
+      <div class="tbl-wrap"><table class="tbl" id="eqTable"></table></div>
+    </div>
+
+    <div class="section">
+      <h2>Ore processing flowsheets</h2>
+      <div class="grid g2">
+        <div class="card flat"><h3>Iron ore (hematite, Pilbara)</h3><div class="flow" id="fIron"></div></div>
+        <div class="card flat"><h3>Copper-gold (Cadia / Olympic Dam style)</h3><div class="flow" id="fCopper"></div></div>
+        <div class="card flat"><h3>Lithium (spodumene)</h3><div class="flow" id="fLith"></div></div>
+        <div class="card flat"><h3>Gold (CIL)</h3><div class="flow" id="fGold"></div></div>
+      </div>
+    </div>
+  </main>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="assets/js/data-mines.js"></script>
+  <script src="assets/js/data-companies.js"></script>
+  <script src="assets/js/data-insights.js"></script>
+  <script src="assets/js/diagrams.js"></script>
+  <script src="assets/js/common.js"></script>
+  <script src="assets/js/page-operations.js"></script>
+</body>
+</html>
