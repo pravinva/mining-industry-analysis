@@ -22,14 +22,61 @@ const VALUE_SHARE = {
 };
 
 const METS = [
-  { ic: "🚜", t: "OEMs & dealers", share: [15, 25], foot: "Dealer and service networks in every major region, with large workshops in the Pilbara, Bowen Basin and Hunter Valley.", firms: [["Caterpillar (WesTrac, Hastings Deering)", "US"], ["Komatsu", "Japan"], ["Liebherr", "Switzerland"], ["Hitachi", "Japan"], ["Sandvik", "Sweden"], ["Epiroc", "Sweden"]] },
-  { ic: "🏗️", t: "Mining contractors", share: [20, 35], foot: "Contract mining is common in iron ore and coal. Many large contractors are headquartered in Perth or Brisbane.", firms: [["Thiess", "Australia"], ["Macmahon", "Australia"], ["Perenti (Barminco underground)", "Australia"], ["NRW Holdings", "Australia"], ["MACA", "Australia"], ["Byrnecut", "Australia"], ["BGC Contracting", "Australia"]] },
-  { ic: "💥", t: "Explosives", share: [5, 10], foot: "Bulk emulsion plants sit near most large open-cut mines, often on site under long-term supply contracts.", firms: [["Orica", "Australia"], ["Dyno Nobel", "Australia"], ["Enaex", "Chile"], ["AECI", "South Africa"]] },
-  { ic: "⛽", t: "Fuel & energy", share: [10, 20], foot: "Diesel is the largest energy cost for open-cut sites. Bulk fuel depots feed mines by road and rail, and renewable PPAs are growing.", firms: [["Ampol", "Australia"], ["Viva Energy", "Australia"], ["BP", "UK"], ["APA Group (gas pipelines)", "Australia"], ["Woodside (gas supply)", "Australia"]] },
-  { ic: "🛞", t: "Tyres & consumables", share: [5, 10], foot: "Haul-truck tyres are a major cost. Grinding media and conveyor belting are supplied locally by Australian manufacturers.", firms: [["Bridgestone", "Japan"], ["Michelin", "France"], ["Fenner Dunlop (conveyor belting)", "Australia"], ["Moly-Cop (grinding media)", "Australia"]] },
-  { ic: "🧪", t: "Reagents", share: [2, 5], foot: "Processing plants only, so this is nil for pure ore shipping. Cyanide, sulphuric acid and lime are bulk-supplied on contract.", firms: [["Orica", "Australia"], ["Australian Gold Reagents (cyanide)", "Australia"]] },
-  { ic: "🏕️", t: "Camps & FIFO", share: [5, 10], foot: "Accommodation villages, catering and charter flights for fly-in, fly-out crews between Perth, Brisbane and mine sites.", firms: [["Civeo", "Canada"], ["Sodexo", "France"], ["Compass Group", "UK"], ["Qantas", "Australia"], ["Virgin Australia", "Australia"], ["Nexus Airlines", "Australia"]] },
-  { ic: "💻", t: "Technology & engineering", share: [3, 5], foot: "Automation, control systems and sensors on site. Engineering, procurement and construction (EPCM) firms run major projects.", firms: [["Hexagon", "Sweden"], ["ABB", "Switzerland"], ["Siemens", "Germany"], ["Emerson", "US"], ["Wabtec", "US"], ["Worley", "Australia"], ["GHD", "Australia"], ["Fluor", "US"]] },
+  { ic: "🚜", t: "OEMs & dealers", share: [15, 25], foot: "Dealer and service networks in every major region, with large workshops in the Pilbara, Bowen Basin and Hunter Valley.", firms: [
+    ["Caterpillar (WesTrac, Hastings Deering)", "US", "Haul trucks, excavators and dozers; WesTrac and Hastings Deering run the dealer and service network"],
+    ["Komatsu", "Japan", "Haul trucks, excavators and drills, including autonomous haulage"],
+    ["Liebherr", "Switzerland", "Large excavators, mining trucks and cranes"],
+    ["Hitachi", "Japan", "Excavators and mining trucks"],
+    ["Sandvik", "Sweden", "Drill rigs, rock tools and crushing equipment"],
+    ["Epiroc", "Sweden", "Drill rigs, rock breakers and underground loaders"]] },
+  { ic: "🏗️", t: "Mining contractors", share: [20, 35], foot: "Contract mining is common in iron ore and coal. Many large contractors are based in Perth and Brisbane.", firms: [
+    ["Thiess", "Australia", "Contract load-and-haul, drill and blast, and overburden removal"],
+    ["Macmahon", "Australia", "Contract mining and civil works across Australia"],
+    ["Perenti (Barminco)", "Australia", "Contract mining; Barminco is the underground specialist"],
+    ["NRW", "Australia", "Earthworks, civil and contract mining, mainly in WA"],
+    ["MACA", "Australia", "Contract mining and earthmoving, mainly in WA"],
+    ["Byrnecut", "Australia", "Open-cut and underground contract mining and civil works"],
+    ["BGC Contracting", "Australia", "Civil, mining and earthworks contractor"]] },
+  { ic: "💥", t: "Explosives", share: [5, 10], foot: "Bulk emulsion plants sit near most large open-cut mines, often on site under long-term supply contracts.", firms: [
+    ["Orica", "Australia", "Bulk emulsion explosives, blast design and digital blasting"],
+    ["Dyno Nobel", "Australia", "Bulk explosives and blasting services"],
+    ["Enaex / Downer", "Chile / Australia", "Explosives (Enaex) and blasting services (Downer)"],
+    ["AECI", "South Africa", "Explosives and blasting products"]] },
+  { ic: "⛽", t: "Fuel & energy", share: [10, 20], foot: "Diesel is the largest energy cost for open-cut sites. Bulk fuel depots feed mines by road and rail, and renewable PPAs are growing.", firms: [
+    ["Ampol", "Australia", "Bulk diesel supply to mine sites and ports"],
+    ["BP", "UK", "Bulk fuel, lubricants and supply contracts"],
+    ["Viva Energy", "Australia", "Fuel supply and distribution"],
+    ["APA Group", "Australia", "Gas pipelines and gas supply for power and processing"],
+    ["Woodside", "Australia", "Gas supply and LNG"],
+    ["Renewables PPAs", "Various", "Solar, wind and batteries, usually with diesel or gas backup"]] },
+  { ic: "🛞", t: "Tyres & consumables", share: [5, 10], foot: "Haul-truck tyres are a major cost. Grinding media and conveyor belting are supplied locally by Australian manufacturers.", firms: [
+    ["Bridgestone", "Japan", "Haul-truck and loader tyres, with tyre management services"],
+    ["Michelin", "France", "Off-the-road tyres for large haul trucks"],
+    ["Moly-Cop", "Australia", "Grinding media and wear parts for mills"],
+    ["Fenner (Fenner Dunlop)", "Australia", "Conveyor belting and idlers"]] },
+  { ic: "🧪", t: "Reagents", share: [2, 5], foot: "Processing plants only, so this is nil for pure ore shipping. Cyanide, sulphuric acid and lime are bulk-supplied on contract.", firms: [
+    ["Australian Gold Reagents", "Australia", "Cyanide for gold leaching"],
+    ["Sulphuric acid suppliers", "Various", "Leaching and processing acid, supplied on contract"],
+    ["Lime producers", "Various", "Neutralisation and pH control in processing"],
+    ["Flotation reagent specialists", "Various", "Collectors, frothers and depressants for concentrators"]] },
+  { ic: "🏕️", t: "Camps & FIFO", share: [5, 10], foot: "Accommodation villages, catering and charter flights for fly-in, fly-out crews between Perth, Brisbane and mine sites.", firms: [
+    ["Civeo", "Canada", "Accommodation villages and catering"],
+    ["Sodexo", "France", "Catering and facilities management at camps"],
+    ["ESS (Compass Group)", "UK", "Camp operations, catering and facilities"],
+    ["Qantas", "Australia", "Charter flights for FIFO crews"],
+    ["Virgin Australia", "Australia", "Charter flights for FIFO crews"],
+    ["Alliance Airlines", "Australia", "Regional charter flights to mine sites"],
+    ["Nexus Airlines", "Australia", "Regional charter flights to remote sites"]] },
+  { ic: "💻", t: "Technology & engineering", share: [3, 5], foot: "Automation, control systems and sensors on site. Engineering, procurement and construction (EPCM) firms run major projects.", firms: [
+    ["Hexagon", "Sweden", "Mine planning, survey and digital mining software"],
+    ["ABB", "Switzerland", "Electrification, drives and automation for mills and haulage"],
+    ["Siemens", "Germany", "Automation, drives and electrification"],
+    ["Emerson", "US", "Process control and automation"],
+    ["Wabtec", "US", "Locomotives and rail equipment for heavy haul"],
+    ["Worley", "Australia", "EPCM for mining and minerals projects"],
+    ["Fluor", "US", "EPCM for large projects"],
+    ["GHD", "Australia", "Engineering and consulting for mining and infrastructure"],
+    ["Lycopodium", "Australia", "Process engineering for minerals processing"]] },
 ];
 
 const RISKS = [
@@ -131,7 +178,7 @@ document.addEventListener("DOMContentLoaded", () => {
       <div class="meter-label">Indicative share of site opex: ${m.share[0]}–${m.share[1]}%</div>
       <div class="meter"><div style="width:${((mid / maxShare) * 100).toFixed(1)}%"></div></div>
       <p class="muted mets-foot">${m.foot}</p>
-      <ul class="mets-firms">${m.firms.map(([n, o]) => `<li><b>${n}</b> <span class="muted">· ${o}</span></li>`).join("")}</ul>
+      <ul class="mets-firms">${m.firms.map(([n, o, r]) => `<li><b>${n}</b> <span class="muted">· ${o}</span><div class="muted" style="font-size:.8rem">${r}</div></li>`).join("")}</ul>
     </div>`;
   }).join("");
   $("#metsNote").textContent = "Shares are indicative planning ranges, not a sourced dataset. They vary with commodity, mine type and contract model. Check company reports or ABS data before quoting.";
